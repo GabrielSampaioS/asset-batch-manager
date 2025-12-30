@@ -1,4 +1,4 @@
-import 'package:db_projeto/ui/screens/home/home_page2.dart';
+import 'package:db_projeto/ui/screens/home/home_page.dart';
 import 'package:flutter/material.dart';
 
 class MyApp extends StatefulWidget {
@@ -11,6 +11,6 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: MyHomePage2());
+    return MaterialApp(home: MyHomePage());
   }
 }
