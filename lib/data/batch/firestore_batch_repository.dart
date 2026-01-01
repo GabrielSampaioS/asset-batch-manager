@@ -5,7 +5,7 @@ import 'package:db_projeto/data/batch/batch_repository.dart';
 
 class FirestoreBatchRepository implements BatchRepository {
   final FirebaseFirestore db;
-  FirestoreBatchRepository(this.db); //o que isso faz ?
+  FirestoreBatchRepository(this.db);
 
   @override
   Future<void> saveBatch({
