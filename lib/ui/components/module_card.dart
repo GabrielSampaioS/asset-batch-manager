@@ -15,34 +15,43 @@ class ModuleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: colors.primary),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              iconPath,
-              height: 48,
-              colorFilter: ColorFilter.mode(colors.primary, BlendMode.srcIn),
+    return Material(
+      color: colors.surface,
+      child: InkWell(
+        onTap: onTap,
+        highlightColor: colors.primary.withOpacity(0.04),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: colors.outline.withOpacity(0.4),
+              width: 0.8,
             ),
-            const SizedBox(height: 12),
-            Text(
-              title,
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                color: colors.primary,
-              ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.only(left: 20),
+            child: Row(
+              children: [
+                SvgPicture.asset(
+                  iconPath,
+                  height: 40,
+                  colorFilter: ColorFilter.mode(Colors.blue, BlendMode.srcIn),
+                ),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: colors.onSurface.withOpacity(0.85),
+                    letterSpacing: 0.3,
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

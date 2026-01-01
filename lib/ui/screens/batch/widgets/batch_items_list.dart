@@ -30,7 +30,7 @@ class BatchItemsList extends StatelessWidget {
         return ListTile(
           title: Text(item.assetCode),
           trailing: IconButton(
-            icon: const Icon(Icons.disabled_by_default_rounded),
+            icon: const Icon(Icons.disabled_by_default_outlined),
             onPressed: () => onRemove(index),
           ),
         );

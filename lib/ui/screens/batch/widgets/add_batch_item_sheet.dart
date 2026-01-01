@@ -66,7 +66,10 @@ class _AddBatchItemSheetState extends State<AddBatchItemSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Adicionar item", style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            "Adicionar item",
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 12),
           TextField(
             controller: _controller,

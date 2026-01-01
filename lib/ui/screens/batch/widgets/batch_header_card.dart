@@ -1,41 +1,56 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 
 class BatchHeaderCard extends StatelessWidget {
   final String assetTypeTitle;
-  final DateTime createdAt;
   final String responsible;
+  final DateTime createdAt;
 
   const BatchHeaderCard({
     super.key,
     required this.assetTypeTitle,
-    required this.createdAt,
     required this.responsible,
+    required this.createdAt,
   });
 
   @override
   Widget build(BuildContext context) {
-    final df = DateFormat('dd/MM/yyyy HH:mm');
+    final topPadding = MediaQuery.of(context).padding.top;
 
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 0),
-      child: SizedBox(
-        width: double.infinity,
-
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              assetTypeTitle,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 6),
-            Text("Criado em: ${df.format(createdAt)}"),
-            const SizedBox(height: 6),
-            Text("Responsável: $responsible"),
-          ],
+    return Column(
+      children: [
+        // HEADER igual AppBar
+        Container(
+          width: double.infinity,
+          height: kToolbarHeight + topPadding,
+          padding: EdgeInsets.only(top: topPadding, left: 16, right: 16),
+          color: const Color(0xFF0A8EC7),
+          child: Row(
+            children: [
+              SvgPicture.asset(
+                'assets/icons/logotipo_B.svg',
+                height: 38,
+                colorFilter: const ColorFilter.mode(
+                  Colors.white,
+                  BlendMode.srcIn,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                assetTypeTitle,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
+
+        // CONTEÚDO (inalterado / comentado)
+      ],
     );
   }
 }
