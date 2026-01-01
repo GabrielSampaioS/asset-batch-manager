@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:db_projeto/domain/enums/asset_type.dart';
 import 'package:db_projeto/controller/extensions/asset_type_ui.dart';
 import 'package:db_projeto/ui/components/module_card.dart';
-import 'package:db_projeto/ui/screens/batch/batch_form_screen.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
@@ -12,11 +11,14 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final assetTypes = AssetType.values;
+    final theme = Theme.of(context);
 
     return Scaffold(
       appBar: AppBar(
         elevation: 1,
-        backgroundColor: const Color(0xFF0A8EC7),
+
+        backgroundColor: theme.colorScheme.primary,
+
         toolbarHeight: 56,
         automaticallyImplyLeading: false,
 
@@ -25,24 +27,18 @@ class HomePage extends StatelessWidget {
             SvgPicture.asset(
               'assets/icons/logotipo_B.svg',
               height: 38,
-              colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
-            ),
-            const SizedBox(width: 12),
-            const Text(
-              "Categorias",
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 16,
-                color: Colors.white,
+
+              colorFilter: ColorFilter.mode(
+                theme.colorScheme.onPrimary,
+                BlendMode.srcIn,
               ),
             ),
+            const SizedBox(width: 12),
+            Text('Categorias', style: theme.textTheme.headlineMedium),
           ],
         ),
         actions: [
-          IconButton(
-            onPressed: () => {},
-            icon: const Icon(Icons.settings, color: Colors.white),
-          ),
+          IconButton(onPressed: () => {}, icon: const Icon(Icons.settings)),
         ],
       ),
       body: Padding(

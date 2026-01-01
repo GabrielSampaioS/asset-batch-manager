@@ -67,9 +67,12 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
 
       floatingActionButton: FloatingActionButton(
         onPressed: _scanQrAndAddItem,
-        backgroundColor: const Color(0xFF0a8ec7),
+
+        backgroundColor: theme.colorScheme.primary,
+        foregroundColor: theme.colorScheme.onPrimary,
         elevation: 2,
-        child: const Icon(Icons.qr_code_scanner, color: Colors.black),
+
+        child: const Icon(Icons.qr_code_scanner),
       ),
 
       body: SafeArea(
@@ -78,7 +81,6 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              /// Cabeçalho do lote
               BatchHeaderCard(
                 assetTypeTitle: widget.assetType.title,
                 createdAt: controller.createdAt,
@@ -87,16 +89,12 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
 
               const SizedBox(height: 20),
 
-              /// Linha de controle
               Row(
-                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Text(
                     'Itens ($itemsCount)',
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.3,
-                    ),
+
+                    style: theme.textTheme.titleSmall,
                   ),
 
                   const Spacer(),
@@ -106,16 +104,15 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
                     child: DropdownButtonFormField<StatusType>(
                       value: controller.selectedStatus,
                       isDense: true,
-                      decoration: InputDecoration(
+
+                      decoration: const InputDecoration(
                         labelText: 'Status',
-                        contentPadding: const EdgeInsets.symmetric(
+                        contentPadding: EdgeInsets.symmetric(
                           horizontal: 12,
                           vertical: 10,
                         ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
                       ),
+
                       items: widget.assetType.allowedStatus.map((status) {
                         return DropdownMenuItem(
                           value: status,
@@ -146,15 +143,16 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
                   },
                 ),
               ),
-              Spacer(),
-              ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(elevation: 2),
 
-                onPressed: _saveBatch,
-                icon: const Icon(Icons.send, color: Color(0xFF0a8ec7)),
-                label: const Text(
-                  'Enviar',
-                  style: TextStyle(color: Color(0xFF0a8ec7)),
+              Align(
+                alignment: Alignment.bottomLeft,
+                child: IntrinsicWidth(
+                  child: ElevatedButton.icon(
+                    onPressed: _saveBatch,
+
+                    icon: const Icon(Icons.send),
+                    label: Text('Enviar', style: theme.textTheme.labelLarge),
+                  ),
                 ),
               ),
             ],

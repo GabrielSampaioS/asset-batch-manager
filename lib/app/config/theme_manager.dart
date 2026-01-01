@@ -1,123 +1,70 @@
 import 'package:flutter/material.dart';
-//import 'package:sqlite_offline/data/storage/local_storage.dart';
+import 'app_colors.dart';
 
-class ThemeManager extends ChangeNotifier {
-  final String isDarkModeStorageKey = 'theme_is_dark';
+class ThemeManager {
+  static ThemeData lightTheme = ThemeData(
+    useMaterial3: true,
 
-  bool _isDarkMode = true;
-  bool get isDarkMode => _isDarkMode;
-
-  //final LocalStorage localStorage;
-
-  //ThemeManager({required this.localStorage}) {
-  //init();
-  //}
-
-  Future<void> init() async {
-    final result =
-        false; //wait localStorage.getData<bool>(key: isDarkModeStorageKey);
-    _isDarkMode = result ?? true;
-    notifyListeners();
-  }
-
-  Future<void> toggleTheme() async {
-    _isDarkMode = !_isDarkMode;
-    // await localStorage.edit(key: isDarkModeStorageKey, newData: _isDarkMode);
-    notifyListeners();
-  }
-
-  Future<void> setTheme(bool isDarkMode) async {
-    _isDarkMode = isDarkMode;
-    // await localStorage.edit(key: isDarkModeStorageKey, newData: isDarkMode);
-    notifyListeners();
-  }
-
-  ThemeData get lightTheme {
-    return ThemeData(
+    colorScheme: const ColorScheme(
       brightness: Brightness.light,
-      fontFamily: 'prompt',
-      colorScheme: const ColorScheme(
-        brightness: Brightness.light,
 
-        primary: Color(0xFF032B3A), 
-        onPrimary: Colors.white, 
+      primary: Color(0XFF0A8EC7),
+      onPrimary: Colors.white,
 
-        secondary: Color(0xFF032B3A),
-        onSecondary: Colors.white,
+      secondary: AppColors.secondary,
+      onSecondary: Colors.white,
 
-        surface: Color.fromARGB(255, 184, 184, 184),
+      surface: Color(0xFFF5F6F7),
+      onSurface: AppColors.textPrimary,
 
-        onSurface: Colors.black,
+      error: AppColors.error,
+      onError: Colors.white,
+    ),
 
-        error: Colors.red,
-        onError: Colors.white,
+    textTheme: const TextTheme(
+      headlineMedium: TextStyle(fontSize: 18, color: AppColors.textPrimary),
+      titleSmall: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimary,
       ),
-      appBarTheme: const AppBarTheme(elevation: 0, centerTitle: true),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: const Color(0xFFDFDFDF),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(16)),
-          borderSide: BorderSide(color: Color(0xFF0A8EC7)),
-        ),
+      bodyMedium: TextStyle(fontSize: 14, color: AppColors.textSecondary),
+      labelLarge: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: Color.fromARGB(255, 0, 0, 0),
       ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
+    ),
+
+    // Inputs
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.inputFill,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+    ),
+
+    // Botões
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        minimumSize: const Size.fromHeight(48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
-      useMaterial3: true,
-    );
-  }
+    ),
 
-  ThemeData get darkTheme {
-    return ThemeData(
-      brightness: Brightness.dark,
-      fontFamily: 'prompt',
-      colorScheme: const ColorScheme(
-        brightness: Brightness.dark,
+    // AppBar
+    appBarTheme: const AppBarTheme(
+      backgroundColor: AppColors.primary,
+      foregroundColor: Colors.white,
+      elevation: 1,
+    ),
 
-        primary: Color.fromARGB(255, 255, 255, 255), // fundo do appbar
-        onPrimary: Color.fromARGB(255, 0, 0, 0), // ícones/texto no appbar
+    // FAB
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: AppColors.primary,
+      foregroundColor: Colors.white,
+    ),
 
-        secondary: Color.fromARGB(255, 0, 0, 0),
-        onSecondary: Color(0xFFFFFFFF),
-
-        error: Colors.red,
-        onError: Colors.white,
-
-        surface: Color(0xFF032B3A),
-        onSurface: Colors.white,
-      ),
-      appBarTheme: const AppBarTheme(elevation: 0, centerTitle: true),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: Colors.white,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(16)),
-          borderSide: BorderSide(color: Color(0xFF0A8EC7)),
-        ),
-      ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF0A8EC7),
-          foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-      ),
-      useMaterial3: true,
-    );
-  }
+    // Ícones
+    iconTheme: const IconThemeData(color: AppColors.textPrimary),
+  );
 }

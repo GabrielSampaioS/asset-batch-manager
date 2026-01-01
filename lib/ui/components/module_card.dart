@@ -22,35 +22,30 @@ class ModuleCard extends StatelessWidget {
       color: colors.surface,
       child: InkWell(
         onTap: onTap,
-        highlightColor: colors.primary.withOpacity(0.04),
+
+        highlightColor: colors.primary,
+        splashColor: colors.primary,
+
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: colors.outline.withOpacity(0.4),
-              width: 0.8,
-            ),
+
+            border: Border.all(color: colors.outline, width: 0.8),
           ),
-          child: Padding(
-            padding: const EdgeInsets.only(left: 20),
-            child: Row(
-              children: [
-                SvgPicture.asset(
-                  iconPath,
-                  height: 40,
-                  colorFilter: ColorFilter.mode(Colors.blue, BlendMode.srcIn),
-                ),
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: colors.onSurface.withOpacity(0.85),
-                    letterSpacing: 0.3,
-                  ),
-                ),
-              ],
-            ),
+          padding: const EdgeInsets.only(left: 20),
+          child: Row(
+            children: [
+              SvgPicture.asset(
+                iconPath,
+                height: 40,
+
+                colorFilter: ColorFilter.mode(colors.primary, BlendMode.srcIn),
+              ),
+
+              const SizedBox(width: 16),
+
+              Text(title, style: theme.textTheme.titleSmall),
+            ],
           ),
         ),
       ),

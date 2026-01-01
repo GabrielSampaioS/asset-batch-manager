@@ -1,3 +1,4 @@
+import 'package:db_projeto/app/config/theme_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:db_projeto/app/config/routes.dart';
 
@@ -17,6 +18,8 @@ class _MyAppState extends State<MyApp> {
       routeInformationProvider: routes.routeInformationProvider,
 
       debugShowCheckedModeBanner: false,
+
+      theme: ThemeManager.lightTheme,
     );
   }
 }
