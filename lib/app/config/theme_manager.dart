@@ -39,8 +39,8 @@ class ThemeManager extends ChangeNotifier {
       colorScheme: const ColorScheme(
         brightness: Brightness.light,
 
-        primary: Color(0xFF032B3A), // azul principal
-        onPrimary: Colors.white, // textos/icons sobre o azul
+        primary: Color(0xFF032B3A), 
+        onPrimary: Colors.white, 
 
         secondary: Color(0xFF032B3A),
         onSecondary: Colors.white,

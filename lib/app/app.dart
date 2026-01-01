@@ -1,5 +1,5 @@
-import 'package:db_projeto/ui/screens/home/home_page.dart';
 import 'package:flutter/material.dart';
+import 'package:db_projeto/app/config/routes.dart';
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -11,6 +11,12 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: MyHomePage(), debugShowCheckedModeBanner: false);
+    return MaterialApp.router(
+      routerDelegate: routes.routerDelegate,
+      routeInformationParser: routes.routeInformationParser,
+      routeInformationProvider: routes.routeInformationProvider,
+
+      debugShowCheckedModeBanner: false,
+    );
   }
 }

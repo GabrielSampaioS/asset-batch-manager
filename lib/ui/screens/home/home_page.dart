@@ -4,9 +4,10 @@ import 'package:db_projeto/controller/extensions/asset_type_ui.dart';
 import 'package:db_projeto/ui/components/module_card.dart';
 import 'package:db_projeto/ui/screens/batch/batch_form_screen.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
-class MyHomePage extends StatelessWidget {
-  const MyHomePage({super.key});
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -61,12 +62,7 @@ class MyHomePage extends StatelessWidget {
               title: assetType.title,
               iconPath: assetType.iconPath,
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => BatchFormScreen(assetType: assetType),
-                  ),
-                );
+                context.push('/batch/${assetType.name}');
               },
             );
           },
