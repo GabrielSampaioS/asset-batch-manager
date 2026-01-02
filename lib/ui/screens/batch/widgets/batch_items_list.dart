@@ -27,12 +27,41 @@ class BatchItemsList extends StatelessWidget {
       separatorBuilder: (_, _) => const Divider(height: 1),
       itemBuilder: (context, index) {
         final item = items[index];
-        return ListTile(
-          title: Text(item.assetCode),
-          trailing: IconButton(
-            icon: const Icon(Icons.disabled_by_default_outlined),
-            onPressed: () => onRemove(index),
+        return Dismissible(
+          key: ValueKey(item.id),
+          direction: DismissDirection.endToStart,
+          background: Container(
+            alignment: Alignment.centerRight,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            color: Colors.red,
+            child: const Icon(Icons.delete, color: Colors.white),
           ),
+          onDismissed: (direction) {
+            onRemove(index);
+          },
+          child: ListTile(title: Text(item.assetCode)),
+
+          confirmDismiss: (_) async {
+            return await showDialog(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: Text("Remover item ${item.assetCode}"),
+                content: const Text(
+                  'Tem certeza que deseja remover este item?',
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(false),
+                    child: const Text('Cancelar'),
+                  ),
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(true),
+                    child: const Text('Remover'),
+                  ),
+                ],
+              ),
+            );
+          },
         );
       },
     );
