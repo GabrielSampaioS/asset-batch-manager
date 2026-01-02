@@ -14,7 +14,7 @@ class ThemeManager {
       secondary: AppColors.secondary,
       onSecondary: Colors.white,
 
-      surface: Color(0xFFF5F6F7),
+      surface: Color.fromARGB(255, 241, 241, 241),
       onSurface: AppColors.textPrimary,
 
       error: AppColors.error,
@@ -22,10 +22,7 @@ class ThemeManager {
     ),
 
     textTheme: const TextTheme(
-      headlineMedium: TextStyle(
-        fontSize: 18,
-        color: Color.fromARGB(255, 255, 255, 255),
-      ),
+      headlineMedium: TextStyle(fontSize: 18, color: Color(0xFFFFFFFF)),
       titleSmall: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
@@ -49,8 +46,9 @@ class ThemeManager {
     // Botões
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.white,
         minimumSize: const Size.fromHeight(48),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
     ),
 

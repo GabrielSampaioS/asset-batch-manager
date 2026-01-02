@@ -46,7 +46,11 @@ class _LoginScreenState extends State<LoginScreen> {
               // Título
               Text(
                 'Soluções em sistemas',
-                style: theme.textTheme.headlineMedium,
+                style: TextStyle(
+                  color: const Color(0XFF032B3A),
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
