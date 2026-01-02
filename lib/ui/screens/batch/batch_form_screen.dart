@@ -61,8 +61,12 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final itemsCount = controller.items.length;
+    String assetTypeTitle = widget.assetType.title;
 
     return Scaffold(
+      appBar: AppBar(
+        title: Text(assetTypeTitle, style: theme.textTheme.headlineMedium),
+      ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
 
       floatingActionButton: FloatingActionButton(
@@ -81,14 +85,6 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              BatchHeaderCard(
-                assetTypeTitle: widget.assetType.title,
-                createdAt: controller.createdAt,
-                responsible: controller.responsible,
-              ),
-
-              const SizedBox(height: 20),
-
               Row(
                 children: [
                   Text(
@@ -102,7 +98,7 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
                   SizedBox(
                     width: 180,
                     child: DropdownButtonFormField<StatusType>(
-                      value: controller.selectedStatus,
+                      initialValue: controller.selectedStatus,
                       isDense: true,
 
                       decoration: const InputDecoration(

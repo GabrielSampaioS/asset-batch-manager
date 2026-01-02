@@ -15,14 +15,14 @@ class HomePage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        elevation: 1,
+        elevation: 2,
 
         backgroundColor: theme.colorScheme.primary,
 
         toolbarHeight: 56,
         automaticallyImplyLeading: false,
 
-        title: Row(
+        leading: Row(
           children: [
             SvgPicture.asset(
               'assets/icons/logotipo_B.svg',
@@ -33,10 +33,9 @@ class HomePage extends StatelessWidget {
                 BlendMode.srcIn,
               ),
             ),
-            const SizedBox(width: 12),
-            Text('Categorias', style: theme.textTheme.headlineMedium),
           ],
         ),
+        title: Text('Categorias', style: theme.textTheme.headlineMedium),
         actions: [
           IconButton(onPressed: () => {}, icon: const Icon(Icons.settings)),
         ],

@@ -22,7 +22,11 @@ class ThemeManager {
     ),
 
     textTheme: const TextTheme(
-      headlineMedium: TextStyle(fontSize: 18, color: AppColors.textPrimary),
+      headlineMedium: TextStyle(
+        fontSize: 18,
+        color: Color.fromARGB(255, 255, 255, 255),
+      
+      ),
       titleSmall: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,

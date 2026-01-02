@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:intl/intl.dart';
+
+/*Não itulizado, trocado pelo appBar no batch_form_screen*/
 
 class BatchHeaderCard extends StatelessWidget {
   final String assetTypeTitle;
