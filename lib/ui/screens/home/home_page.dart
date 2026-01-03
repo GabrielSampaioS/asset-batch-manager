@@ -17,7 +17,7 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         elevation: 2,
 
-        backgroundColor: theme.colorScheme.primary,
+        backgroundColor: theme.colorScheme.secondary,
 
         toolbarHeight: 56,
         automaticallyImplyLeading: false,

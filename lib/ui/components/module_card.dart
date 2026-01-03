@@ -17,18 +17,22 @@ class ModuleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final radius = BorderRadius.circular(12);
 
     return Material(
+      elevation: 1,
       color: colors.surface,
+      borderRadius: radius,
       child: InkWell(
         onTap: onTap,
 
         highlightColor: colors.primary,
         splashColor: colors.primary,
+        borderRadius: radius,
 
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: radius,
 
             border: Border.all(color: colors.outline, width: 0.8),
           ),
@@ -37,9 +41,12 @@ class ModuleCard extends StatelessWidget {
             children: [
               SvgPicture.asset(
                 iconPath,
-                height: 40,
+                height: 50,
 
-                colorFilter: ColorFilter.mode(colors.primary, BlendMode.srcIn),
+                colorFilter: ColorFilter.mode(
+                  colors.secondary,
+                  BlendMode.srcIn,
+                ),
               ),
 
               const SizedBox(width: 16),

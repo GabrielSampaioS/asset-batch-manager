@@ -9,6 +9,7 @@ import 'package:db_projeto/data/qr_scanner/mobile_scanner_qr_repository.dart';
 import 'package:db_projeto/domain/usecases/scan_qr_and_create_batch_items.dart';
 import 'package:db_projeto/controller/batch_form/batch_form_controller.dart';
 import 'package:db_projeto/controller/extensions/asset_type_ui.dart';
+import 'package:flutter_svg/svg.dart';
 
 import 'widgets/batch_items_list.dart';
 
@@ -65,6 +66,10 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        elevation: 2,
+        toolbarHeight: 56,
+
+        backgroundColor: theme.colorScheme.secondary,
         title: Text(assetTypeTitle, style: theme.textTheme.headlineMedium),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,

@@ -104,7 +104,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: () {},
+                        onPressed: () => context.push('/authSSO'),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           backgroundColor: Color(0xFF032B3A),
