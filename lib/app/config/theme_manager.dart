@@ -11,7 +11,7 @@ class ThemeManager {
       primary: Color(0XFF0A8EC7),
       onPrimary: Colors.white,
 
-      secondary: AppColors.secondary,
+      secondary: Color(0xFF032B3A),
       onSecondary: Colors.white,
 
       surface: Color.fromARGB(255, 241, 241, 241),

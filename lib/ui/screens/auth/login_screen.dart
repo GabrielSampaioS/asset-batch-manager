@@ -1,3 +1,4 @@
+import 'package:db_projeto/ui/components/divider_with_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -30,81 +31,159 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: theme.colorScheme.surface,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Logo
-              SvgPicture.asset(
-                'assets/icons/logotipo_BS.svg',
-                width: 80,
-                height: 80,
-              ),
-              const SizedBox(height: 16),
+          padding: const EdgeInsets.fromLTRB(24, 48, 24, 24),
 
-              // Título
-              Text(
-                'Soluções em sistemas',
-                style: TextStyle(
-                  color: const Color(0XFF032B3A),
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
+          child: SizedBox(
+            child: ListView(
+              children: [
+                // Logo
+                SvgPicture.asset(
+                  'assets/icons/logotipo_BS.svg',
+                  width: 80,
+                  height: 80,
                 ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 8),
+                const SizedBox(height: 16),
 
-              // Subtítulo
-              Text(
-                'Faça login para continuar',
-                style: theme.textTheme.bodyMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 48),
-
-              // Email
-              TextField(
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(
-                  labelText: 'Email',
-                  hintText: 'Digite seu email',
-                  prefixIcon: Icon(Icons.email_outlined),
+                // Título
+                Text(
+                  'Soluções em sistemas',
+                  style: TextStyle(
+                    color: const Color(0XFF032B3A),
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-              ),
-              const SizedBox(height: 16),
 
-              // Senha
-              TextField(
-                controller: _passwordController,
-                obscureText: _obscurePassword,
-                decoration: InputDecoration(
-                  labelText: 'Senha',
-                  hintText: 'Digite sua senha',
-                  prefixIcon: const Icon(Icons.lock_outlined),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscurePassword
-                          ? Icons.visibility
-                          : Icons.visibility_off,
+                //Login pelos provedores
+                const SizedBox(height: 24),
+
+                Row(
+                  children: [
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          backgroundColor: const Color(0xFF032B3A),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                        icon: SvgPicture.asset(
+                          "assets/icons/google-color-svgrepo-com.svg",
+                          width: 24,
+                          height: 24,
+                        ),
+                        label: const Text(""),
+                      ),
                     ),
-                    onPressed: () {
-                      setState(() {
-                        _obscurePassword = !_obscurePassword;
-                      });
-                    },
+
+                    const SizedBox(width: 12),
+
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          backgroundColor: Color(0xFF032B3A),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                        icon: SvgPicture.asset(
+                          "assets/icons/microsoft-svgrepo-com.svg",
+                          width: 24,
+                          height: 24,
+                        ),
+                        label: const Text(""),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () {},
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          backgroundColor: Color(0xFF032B3A),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                        child: Text(
+                          "SSO",
+                          style: theme.textTheme.headlineMedium,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                ),
+
+                const SizedBox(height: 12),
+                DividerWithText(text: 'Ou'),
+                const SizedBox(height: 12),
+
+                //Login sem provedor
+                Text(
+                  'Faça login para continuar',
+                  style: theme.textTheme.bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                // Email
+                TextField(
+                  controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: const InputDecoration(
+                    labelText: 'Email',
+                    hintText: 'Digite seu email',
+                    prefixIcon: Icon(Icons.email_outlined),
                   ),
                 ),
-              ),
-              const SizedBox(height: 32),
+                const SizedBox(height: 16),
 
-              // Botão
-              ElevatedButton(
-                onPressed: () => context.go('/home'),
-                child: Text('Entrar', style: theme.textTheme.labelLarge),
-              ),
-            ],
+                // Senha
+                TextField(
+                  controller: _passwordController,
+                  obscureText: _obscurePassword,
+                  decoration: InputDecoration(
+                    labelText: 'Senha',
+                    hintText: 'Digite sua senha',
+                    prefixIcon: const Icon(Icons.lock_outlined),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _obscurePassword
+                            ? Icons.visibility
+                            : Icons.visibility_off,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _obscurePassword = !_obscurePassword;
+                        });
+                      },
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 32),
+
+                // Botão
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    backgroundColor: const Color(0xFF032B3A),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+                  onPressed: () => context.go('/home'),
+                  child: Text('Entrar', style: theme.textTheme.headlineMedium),
+                ),
+                const SizedBox(height: 8),
+              ],
+            ),
           ),
         ),
       ),
