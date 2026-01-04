@@ -39,63 +39,121 @@ Os principais princípios arquiteturais adotados são:
 
 ## 4. Estrutura de Pastas
 
-```shell
-├── app
-│   ├── config
-│   └── models
-├── controller
-│   ├── batch_form
-│   ├── extensions
-│   └── qr_scanner
-├── data
-│   ├── batch
-│   └── qr_scanner
-├── domain
-│   ├── entities
-│   ├── enums
-│   └── usecases
-└── ui
-    ├── components
-    └── screens
-        ├── auth
-        ├── batch
-        │   └── widgets
-        └── home
-```
+| Camada Conceitual                 | Pasta Real    |
+| ---------------------             | ------------- |
+| App (Composition Root)            | `app/`        |
+| Domain                            | `domain/`     |
+| Data                              | `data/`       |
+| Presentation (controller + ui)    | `controller/` |
+| Presentation (UI)                 | `ui/`         |
+
+
+
+### App
+
+A pasta **app** funciona como o composition root da aplicação. É nela que a aplicação é inicializada e onde ocorre a ligação entre as camadas.
+
+Responsabilidades:
+
+* Configuração inicial do app
+
+* Injeção de dependências
+
+* Criação e conexão de controllers, repositories e serviços
+
+* Configuração de rotas, tema e providers globais
+
+Essa camada conhece todas as outras, mas nenhuma outra camada deve depender dela.
 
 ---
-
-## 5. Camadas do Sistema
 
 ### Domain
 
 A camada de **Domain** representa o núcleo do Asset Batch Manager. Ela contém exclusivamente **regras de negócio**, conceitos do domínio e validações essenciais.
 
-Essa camada não depende de Flutter, não conhece Firebase e não possui lógica de UI. Qualquer nova regra de negócio deve ser implementada aqui antes de afetar outras camadas.
+Características: 
+* Essa camada não depende de Flutter
+* Não conhece Firebase e não possui lógica de UI. 
+
+Responsabilidades:
+* Entidades do domínio
+* Regras de negócio
+* Contratos 
+
+Qualquer nova regra de negócio deve ser implementada aqui antes de afetar outras camadas.
 
 ---
 
 ### Data
 
-A camada **Data** é responsável pela infraestrutura e integração com serviços externos. Nela estão as implementações concretas de acesso ao Firebase, leitura de QR Code e gerenciamento de cache offline.
+A camada **Data** é responsável pela infraestrutura e integração com serviços externos. 
 
-Ela implementa contratos definidos pelo domínio ou pelos controllers, permitindo que a infraestrutura seja alterada futuramente sem impacto direto no domínio.
+Responsabilidades:
+* Implementações concretas dos contratos do domínio
+* Integração com Firebase
+* Autenticação
+* Leitura de QR Code
+* Persistência e cache offline
+
+
+Essa camada pode depender de pacotes externos e SDKs, mas nunca deve conter regras de negócio.
 
 ---
 
 ### Controller
 
-A camada de **Controller** atua como a camada de apresentação (ViewModel), sendo responsável por gerenciar o estado das telas e orquestrar o fluxo entre UI, domínio e infraestrutura.
+A camada de **Controller** atua como a camada de apresentação (ViewModel), 
 
-Os controllers não renderizam widgets, não contêm regras de negócio e não acessam diretamente a infraestrutura.
+Responsabilidades:
+* Gerenciar estado das telas
+* Orquestrar o fluxo entre UI, domínio e data
+* Chamar casos de uso e repositórios
 
 ---
 
 ### UI
 
-A camada de **UI** é puramente visual. Ela contém telas, widgets e componentes reutilizáveis, recebendo dados já validados e prontos para exibição.
+A camada de **UI** é puramente visual. 
+
+Responsabilidades:
+* Telas
+* Widgets
+* Componentes reutilizáveis
 
 ---
+
+## 5. Camadas do Sistema
+
+```shell
+├───app
+│   ├───config
+│   └───models
+├───controller
+│   ├───auth
+│   ├───batch_form
+│   ├───extensions
+│   └───qr_scanner
+├───data
+│   ├───auth
+│   ├───batch
+│   └───qr_scanner
+├───domain
+│   ├───auth
+│   ├───batch
+│   ├───entities
+│   ├───enums
+│   ├───qr_scanner
+│   └───usecases
+└───ui
+    ├───components
+    └───screens
+        ├───auth
+        ├───batch
+        │   └───widgets
+        └───home
+```
+
+
 
 ## 6. Modelo de Domínio
 
