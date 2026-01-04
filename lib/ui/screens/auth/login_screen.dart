@@ -1,3 +1,5 @@
+import 'package:db_projeto/controller/auth/auth_controller.dart';
+import 'package:db_projeto/data/auth/firebase_auth_repository.dart';
 import 'package:db_projeto/ui/components/divider_with_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -13,6 +15,9 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final AuthController authController = AuthController(
+    FirebaseAuthRepository(),
+  );
 
   bool _obscurePassword = true;
 
@@ -63,7 +68,19 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: ElevatedButton.icon(
-                        onPressed: () {},
+                        onPressed: () async {
+                          final success = await authController
+                              .loginWithGoogle();
+                          if (!mounted) return;
+
+                          if (success) {
+                            context.go('/home');
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Login cancelado')),
+                            );
+                          }
+                        },
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           backgroundColor: const Color(0xFF032B3A),

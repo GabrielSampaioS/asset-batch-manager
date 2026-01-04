@@ -1,10 +1,10 @@
-import 'package:db_projeto/data/qr_scanner/qr_scanner_repository.dart';
+import 'package:db_projeto/domain/qr_scanner/qr_scanner_repository.dart';
 import 'package:db_projeto/domain/entities/batch_item.dart';
 
-class ScanQrAndCreateBatchItems{
+class ScanQrAndCreateBatchItem{
   final QrScannerRepository qrScannerRepository;
 
-  ScanQrAndCreateBatchItems(this.qrScannerRepository);
+  ScanQrAndCreateBatchItem(this.qrScannerRepository);
 
   Future<BatchItem?> call() async {
     final String? qrData = await qrScannerRepository.scan();

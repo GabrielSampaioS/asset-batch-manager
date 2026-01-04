@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:db_projeto/app/models/batch.dart';
 import 'package:db_projeto/app/models/batch_itens.dart';
-import 'package:db_projeto/data/batch/batch_repository.dart';
+import 'package:db_projeto/domain/batch/batch_repository.dart';
 
 class FirestoreBatchRepository implements BatchRepository {
   final FirebaseFirestore db;

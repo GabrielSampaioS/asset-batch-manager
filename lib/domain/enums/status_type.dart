@@ -1,4 +1,6 @@
 // ignore_for_file: constant_identifier_names
+// Futuramente, podemos criar EquipmentStatus, BatchStatus, DocumentStatus
+
 
 enum StatusType {
 

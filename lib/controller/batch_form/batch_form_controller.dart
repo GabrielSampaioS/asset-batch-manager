@@ -5,13 +5,13 @@ import 'package:db_projeto/app/models/batch.dart';
 import 'package:db_projeto/app/models/batch_itens.dart';
 import 'package:db_projeto/domain/enums/asset_type.dart';
 import 'package:db_projeto/domain/enums/status_type.dart';
-import 'package:db_projeto/domain/usecases/scan_qr_and_create_batch_items.dart';
+import 'package:db_projeto/domain/usecases/scan_qr_and_create_batch_item.dart';
 
-import '../../data/batch/batch_repository.dart';
+import '../../domain/batch/batch_repository.dart';
 
 class BatchFormController {
   final BatchRepository repository;
-  final ScanQrAndCreateBatchItems scanQrAndCreateBatchItems;
+  final ScanQrAndCreateBatchItem scanQrAndCreateBatchItems;
 
   BatchFormController({
     required this.repository,
