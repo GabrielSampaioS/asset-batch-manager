@@ -1,6 +1,8 @@
 import 'package:db_projeto/controller/auth/auth_controller.dart';
 import 'package:db_projeto/data/auth/firebase_auth_repository.dart';
+import 'package:db_projeto/domain/auth/login_result.dart';
 import 'package:db_projeto/ui/components/brand_header.dart';
+import 'package:db_projeto/ui/components/show_snack_bar.dart';
 import 'package:flutter/material.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
@@ -29,7 +31,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 48, 24, 24),
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
           child: SizedBox(
             child: ListView(
               children: [
@@ -62,7 +64,23 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
-                  onPressed: () => {},
+                  onPressed: () => {
+                    authController
+                        .recoverPassword(email: _emailController.text)
+                        .then((LoginResult result) {
+                          if (!context.mounted) return;
+
+                          switch (result) {
+                            case LoginSuccess():
+                              showSnackBar(
+                                context: context,
+                                mensagem: "Email de redefinição encaminhando",
+                              );
+                            case LoginError(:final message):
+                              showSnackBar(context: context, mensagem: message);
+                          }
+                        }),
+                  },
                   child: Text(
                     'Recuperar senha',
                     style: theme.textTheme.headlineMedium,

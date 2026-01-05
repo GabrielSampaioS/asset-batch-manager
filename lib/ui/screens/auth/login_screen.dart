@@ -1,7 +1,9 @@
 import 'package:db_projeto/controller/auth/auth_controller.dart';
 import 'package:db_projeto/data/auth/firebase_auth_repository.dart';
+import 'package:db_projeto/domain/auth/login_result.dart';
 import 'package:db_projeto/ui/components/brand_header.dart';
 import 'package:db_projeto/ui/components/divider_with_text.dart';
+import 'package:db_projeto/ui/components/show_snack_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +18,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+
   final AuthController authController = AuthController(
     FirebaseAuthRepository(),
   );
@@ -37,30 +40,127 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: theme.colorScheme.surface,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 48, 24, 24),
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
 
           child: SizedBox(
             child: ListView(
               children: [
                 Brandheader(),
 
+                //Login sem provedor
+                Text(
+                  'Faça login para continuar',
+                  style: theme.textTheme.bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                // Email
+                TextField(
+                  controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: const InputDecoration(
+                    labelText: 'Email',
+                    hintText: 'Digite seu email',
+                    prefixIcon: Icon(Icons.email_outlined),
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                // Senha
+                TextField(
+                  controller: _passwordController,
+                  obscureText: _obscurePassword,
+                  decoration: InputDecoration(
+                    labelText: 'Senha',
+                    hintText: 'Digite sua senha',
+                    prefixIcon: const Icon(Icons.lock_outlined),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _obscurePassword
+                            ? Icons.visibility
+                            : Icons.visibility_off,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _obscurePassword = !_obscurePassword;
+                        });
+                      },
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 32),
+
+                // Botão
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    backgroundColor: const Color(0xFF032B3A),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+                  onPressed: () {
+                    authController
+                        .signInWithEmail(
+                          email: _emailController.text,
+                          password: _passwordController.text,
+                        )
+                        .then((LoginResult result) {
+                          if (!context.mounted) return;
+
+                          switch (result) {
+                            case LoginSuccess():
+                              context.goNamed('home');
+                            case LoginError(:final message):
+                              showSnackBar(context: context, mensagem: message);
+                          }
+                        });
+                  },
+                  child: Text('Entrar', style: theme.textTheme.headlineMedium),
+                ),
+                const SizedBox(height: 8),
+
+                TextButton(
+                  onPressed: () => context.pushNamed('forgot-password'),
+                  style: TextButton.styleFrom(
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    foregroundColor: const Color(0xFF032B3A),
+                  ),
+
+                  child: Text(
+                    "Esqueci minha senha ?",
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      decoration: TextDecoration.underline,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 24),
+                DividerWithText(text: 'Ou'),
+                const SizedBox(height: 24),
                 Row(
                   children: [
                     const SizedBox(width: 12),
                     Expanded(
                       child: ElevatedButton.icon(
-                        onPressed: () async {
-                          final success = await authController
-                              .loginWithGoogle();
-                          if (!mounted) return;
+                        onPressed: () {
+                          authController.loginWithGoogle().then((
+                            LoginResult result,
+                          ) {
+                            if (!context.mounted) return;
 
-                          if (success) {
-                            context.go('/home');
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Login cancelado')),
-                            );
-                          }
+                            switch (result) {
+                              case LoginSuccess():
+                                context.goNamed('home');
+                              case LoginError(:final message):
+                                showSnackBar(
+                                  context: context,
+                                  mensagem: message,
+                                );
+                            }
+                          });
                         },
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
@@ -119,93 +219,17 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(width: 12),
                   ],
                 ),
-
                 const SizedBox(height: 12),
-                DividerWithText(text: 'Ou'),
-                const SizedBox(height: 12),
-
-                //Login sem provedor
-                Text(
-                  'Faça login para continuar',
-                  style: theme.textTheme.bodyMedium,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 8),
-                // Email
-                TextField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                    hintText: 'Digite seu email',
-                    prefixIcon: Icon(Icons.email_outlined),
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // Senha
-                TextField(
-                  controller: _passwordController,
-                  obscureText: _obscurePassword,
-                  decoration: InputDecoration(
-                    labelText: 'Senha',
-                    hintText: 'Digite sua senha',
-                    prefixIcon: const Icon(Icons.lock_outlined),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscurePassword
-                            ? Icons.visibility
-                            : Icons.visibility_off,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          _obscurePassword = !_obscurePassword;
-                        });
-                      },
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 32),
-
-                // Botão
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    backgroundColor: const Color(0xFF032B3A),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
-                  onPressed: () => context.goNamed('home'),
-                  child: Text('Entrar', style: theme.textTheme.headlineMedium),
-                ),
-                const SizedBox(height: 8),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    backgroundColor: const Color(0xFF032B3A),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
-                  onPressed: () => context.pushNamed('forgot-password'),
-                  child: Text(
-                    "Esqueceu a senha ?",
-                    style: theme.textTheme.headlineMedium,
-                  ),
-                ),
-
                 TextButton(
                   onPressed: () => context.pushNamed('register'),
                   style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
                     minimumSize: Size.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     foregroundColor: const Color(0xFF032B3A),
                   ),
 
                   child: Text(
-                    "Ainda não tem uma conta ?",
+                    "Criar conta com E-mail",
                     style: theme.textTheme.bodyMedium?.copyWith(
                       decoration: TextDecoration.underline,
                       fontWeight: FontWeight.w500,
