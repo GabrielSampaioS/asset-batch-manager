@@ -1,5 +1,6 @@
 import 'package:db_projeto/controller/auth/auth_controller.dart';
 import 'package:db_projeto/data/auth/firebase_auth_repository.dart';
+import 'package:db_projeto/ui/components/brand_header.dart';
 import 'package:db_projeto/ui/components/divider_with_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -23,9 +24,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
+    super.dispose();
     _emailController.dispose();
     _passwordController.dispose();
-    super.dispose();
   }
 
   @override
@@ -41,27 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
           child: SizedBox(
             child: ListView(
               children: [
-                // Logo
-                SvgPicture.asset(
-                  'assets/icons/logotipo_BS.svg',
-                  width: 80,
-                  height: 80,
-                ),
-                const SizedBox(height: 16),
-
-                // Título
-                Text(
-                  'Soluções em sistemas',
-                  style: TextStyle(
-                    color: const Color(0XFF032B3A),
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-
-                //Login pelos provedores
-                const SizedBox(height: 24),
+                Brandheader(),
 
                 Row(
                   children: [
@@ -121,7 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: () => context.push('/authSSO'),
+                        onPressed: () => context.pushNamed('login-sso'),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           backgroundColor: Color(0xFF032B3A),
@@ -195,10 +176,42 @@ class _LoginScreenState extends State<LoginScreen> {
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
-                  onPressed: () => context.go('/home'),
+                  onPressed: () => context.goNamed('home'),
                   child: Text('Entrar', style: theme.textTheme.headlineMedium),
                 ),
                 const SizedBox(height: 8),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    backgroundColor: const Color(0xFF032B3A),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+                  onPressed: () => context.pushNamed('forgot-password'),
+                  child: Text(
+                    "Esqueceu a senha ?",
+                    style: theme.textTheme.headlineMedium,
+                  ),
+                ),
+
+                TextButton(
+                  onPressed: () => context.pushNamed('register'),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    foregroundColor: const Color(0xFF032B3A),
+                  ),
+
+                  child: Text(
+                    "Ainda não tem uma conta ?",
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      decoration: TextDecoration.underline,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),

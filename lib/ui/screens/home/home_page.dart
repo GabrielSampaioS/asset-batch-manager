@@ -22,22 +22,26 @@ class HomePage extends StatelessWidget {
         toolbarHeight: 56,
         automaticallyImplyLeading: false,
 
-        leading: Row(
-          children: [
-            SvgPicture.asset(
-              'assets/icons/logotipo_B.svg',
-              height: 38,
+        leading: Tooltip(
+          message: 'Configurações',
+          child: SvgPicture.asset(
+            'assets/icons/logotipo_B.svg',
+            height: 38,
 
-              colorFilter: ColorFilter.mode(
-                theme.colorScheme.onPrimary,
-                BlendMode.srcIn,
-              ),
+            colorFilter: ColorFilter.mode(
+              theme.colorScheme.onPrimary,
+              BlendMode.srcIn,
             ),
-          ],
+          ),
         ),
+
         title: Text('Categorias', style: theme.textTheme.headlineMedium),
         actions: [
-          IconButton(onPressed: () => {}, icon: const Icon(Icons.settings)),
+          IconButton(
+            tooltip: "Sair",
+            onPressed: () => {},
+            icon: const Icon(Icons.logout),
+          ),
         ],
       ),
       body: Padding(

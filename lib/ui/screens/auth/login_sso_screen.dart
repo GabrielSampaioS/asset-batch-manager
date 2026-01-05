@@ -1,5 +1,5 @@
+import 'package:db_projeto/ui/components/brand_header.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginSsoScreen extends StatefulWidget {
@@ -14,8 +14,8 @@ class _LoginSsoScreenState extends State<LoginSsoScreen> {
 
   @override
   void dispose() {
-    _emailController.dispose();
     super.dispose();
+    _emailController.dispose();
   }
 
   @override
@@ -31,26 +31,7 @@ class _LoginSsoScreenState extends State<LoginSsoScreen> {
           child: SizedBox(
             child: ListView(
               children: [
-                // Logo
-                SvgPicture.asset(
-                  'assets/icons/logotipo_BS.svg',
-                  width: 80,
-                  height: 80,
-                ),
-                const SizedBox(height: 16),
-
-                // Título
-                Text(
-                  'Soluções em sistemas',
-                  style: TextStyle(
-                    color: const Color(0XFF032B3A),
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-
-                const SizedBox(height: 24),
+                Brandheader(),
 
                 //Login SSO
                 Text(
