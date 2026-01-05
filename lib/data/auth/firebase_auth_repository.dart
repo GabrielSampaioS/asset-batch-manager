@@ -120,4 +120,14 @@ class FirebaseAuthRepository implements AuthRepository {
     }
     return null;
   }
+
+  @override
+  Future<String?> signOut() async {
+    try {
+      _firebaseAuth.signOut();
+    } on FirebaseAuthException catch (e) {
+      return e.code;
+    }
+    return null;
+  }
 }

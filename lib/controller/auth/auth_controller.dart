@@ -54,4 +54,13 @@ class AuthController {
     }
     return LoginSuccess();
   }
+
+  Future<LoginResult> signOut() async {
+    final error = await authRepository.signOut();
+
+    if (error != null) {
+      return LoginError(error);
+    }
+    return LoginSuccess();
+  }
 }

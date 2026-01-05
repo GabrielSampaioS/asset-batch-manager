@@ -39,7 +39,7 @@ final routes = GoRouter(
     GoRoute(
       path: '/home',
       name: 'home',
-      builder: (context, state) => const HomePage(),
+      builder: (context, state) => HomePage(),
     ),
 
     //BATCH
