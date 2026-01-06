@@ -1,7 +1,8 @@
 import 'package:db_projeto/controller/auth/auth_controller.dart';
 import 'package:db_projeto/data/auth/firebase_auth_repository.dart';
-import 'package:db_projeto/domain/auth/login_result.dart';
-import 'package:db_projeto/ui/components/show_snack_bar.dart';
+
+import 'package:db_projeto/main.dart';
+
 import 'package:flutter/material.dart';
 import 'package:db_projeto/domain/enums/asset_type.dart';
 import 'package:db_projeto/controller/extensions/asset_type_ui.dart';
@@ -13,7 +14,8 @@ class HomePage extends StatelessWidget {
   HomePage({super.key});
 
   final AuthController authController = AuthController(
-    FirebaseAuthRepository(),
+    authRepository: FirebaseAuthRepository(),
+    authProvider: authService,
   );
 
   @override
@@ -43,21 +45,14 @@ class HomePage extends StatelessWidget {
           ),
         ),
 
-        title: Text('Categorias', style: theme.textTheme.headlineMedium),
+        title: Text(
+          'Olá, ${authService.displayName}',
+          style: theme.textTheme.headlineMedium,
+        ),
         actions: [
           IconButton(
             tooltip: "Sair",
-            onPressed: () =>
-                authController.signOut().then((LoginResult result) {
-                  if (!context.mounted) return;
-
-                  switch (result) {
-                    case LoginSuccess():
-                      context.goNamed('login');
-                    case LoginError(:final message):
-                      showSnackBar(context: context, mensagem: message);
-                  }
-                }),
+            onPressed: () => authController.signOut(),
             icon: const Icon(Icons.logout),
           ),
         ],

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:db_projeto/main.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:db_projeto/app/models/batch.dart';
@@ -18,8 +19,6 @@ class BatchFormController {
     required this.scanQrAndCreateBatchItems,
   });
 
-  final String responsible = "Gabriel";
-  final String companyId = "ACHE";
   final DateTime createdAt = DateTime.now();
 
   final List<BatchItems> items = [];
@@ -50,11 +49,11 @@ class BatchFormController {
     return Batch(
       id: batchId,
       assetType: assetType.name,
-      companyId: companyId,
+      companyId: authService.companyDomain,
       createdAt: Timestamp.fromDate(createdAt),
       failedItems: 0,
       processedItems: 0,
-      requestedBy: responsible,
+      requestedBy: authService.email,
       status: selectedStatus?.name ?? "Erro",
       totalItems: items.length,
     );

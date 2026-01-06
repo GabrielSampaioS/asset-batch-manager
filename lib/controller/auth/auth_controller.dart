@@ -1,10 +1,12 @@
+import 'package:db_projeto/app/providers/auth_provider_service.dart';
 import 'package:db_projeto/domain/auth/auth_repository.dart';
 import 'package:db_projeto/domain/auth/login_result.dart';
 
 class AuthController {
   final AuthRepository authRepository;
+  final AuthProviderService authProvider;
 
-  AuthController(this.authRepository);
+  AuthController({required this.authRepository, required this.authProvider});
 
   Future<LoginResult> loginWithGoogle() async {
     final error = await authRepository.signInWithGoogle();
@@ -39,7 +41,6 @@ class AuthController {
       email: email,
       password: password,
     );
-
     if (error != null) {
       return LoginError(error);
     }

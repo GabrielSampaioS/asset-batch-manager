@@ -6,9 +6,33 @@ import 'package:db_projeto/ui/screens/auth/login_sso_screen.dart';
 import 'package:db_projeto/ui/screens/batch/batch_form_screen.dart';
 import 'package:db_projeto/ui/screens/home/home_page.dart';
 import 'package:go_router/go_router.dart';
+import 'package:db_projeto/main.dart';
 
 final routes = GoRouter(
   initialLocation: '/auth/login',
+
+  refreshListenable: authService,
+  redirect: (context, state) {
+    final isLogin = state.matchedLocation == '/auth/login';
+    final isAuthenticated = authService.isAuthenticated;
+
+    // se NÃO estiver logado e tentar ir para login → ok
+    if (!isAuthenticated && isLogin) {
+      return null;
+    }
+
+    // se NÃO estiver logado e tentar qualquer rota protegida
+    if (!isAuthenticated && !isLogin) {
+      return '/auth/login';
+    }
+
+    // se estiver logado e tentar login
+    if (isAuthenticated && isLogin) {
+      return '/home';
+    }
+
+    return null;
+  },
 
   routes: [
     //AUTH
