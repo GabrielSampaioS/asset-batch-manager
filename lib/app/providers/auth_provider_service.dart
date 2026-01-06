@@ -11,6 +11,7 @@ class AuthProviderService extends ChangeNotifier {
 
   bool get isAuthenticated => _session != null;
   String get email => _session?.email ?? '';
+  String get companyDomain => _session?.companyDomain ?? '';
   String get displayName => _session?.displayName ?? '';
   AuthSession? get session => _session;
 
