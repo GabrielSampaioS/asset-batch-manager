@@ -14,12 +14,52 @@ class ForgotPasswordScreen extends StatefulWidget {
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
-  final _emailController = TextEditingController();
-
   final AuthController authController = AuthController(
     authRepository: FirebaseAuthRepository(),
     authProvider: authService,
   );
+
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  bool _isLoading = false;
+
+  //Regras validar no UX
+  String? _validateEmail(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Informe um e-mail';
+    }
+    if (!value.contains('@')) {
+      return 'E-mail inválido';
+    }
+    return null;
+  }
+
+  Future<void> _onRecoverPassword() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    final result = await authController.recoverPassword(
+      email: _emailController.text,
+    );
+
+    if (!context.mounted) return;
+    setState(() {
+      _isLoading = false;
+    });
+
+    switch (result) {
+      case LoginSuccess():
+        showSnackBar(
+          context: context,
+          mensagem: "Email de redefinição encaminhando",
+        );
+      case LoginError(:final message):
+        showSnackBar(context: context, mensagem: message);
+    }
+  }
 
   @override
   void dispose() {
@@ -45,49 +85,52 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
-                TextField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                    hintText: 'Digite seu email',
-                    prefixIcon: Icon(Icons.email_outlined),
+
+                Form(
+                  key: _formKey,
+                  child: Column(
+                    children: [
+                      TextFormField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        validator: _validateEmail,
+                        decoration: const InputDecoration(
+                          labelText: 'Email',
+                          hintText: 'Digite seu email',
+                          prefixIcon: Icon(Icons.email_outlined),
+                        ),
+                      ),
+
+                      const SizedBox(height: 32),
+
+                      // Botão
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          backgroundColor: const Color(0xFF032B3A),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                        onPressed: _isLoading ? null : _onRecoverPassword,
+                        child: _isLoading
+                            ? const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : Text(
+                                'Recuperar senha',
+                                style: theme.textTheme.headlineMedium,
+                              ),
+                      ),
+                    ],
                   ),
                 ),
 
-                const SizedBox(height: 32),
-
-                // Botão
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    backgroundColor: const Color(0xFF032B3A),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
-                  onPressed: () => {
-                    authController
-                        .recoverPassword(email: _emailController.text)
-                        .then((LoginResult result) {
-                          if (!context.mounted) return;
-
-                          switch (result) {
-                            case LoginSuccess():
-                              showSnackBar(
-                                context: context,
-                                mensagem: "Email de redefinição encaminhando",
-                              );
-                            case LoginError(:final message):
-                              showSnackBar(context: context, mensagem: message);
-                          }
-                        }),
-                  },
-                  child: Text(
-                    'Recuperar senha',
-                    style: theme.textTheme.headlineMedium,
-                  ),
-                ),
                 const SizedBox(height: 8),
               ],
             ),
