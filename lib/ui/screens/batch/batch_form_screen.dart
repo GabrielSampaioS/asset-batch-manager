@@ -53,18 +53,21 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Lançamento salvo com sucesso')),
+        const SnackBar(
+          content: Text(
+            'Lançamento registrado. Será sincronizado automaticamente.',
+          ),
+        ),
       );
 
       Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
 
-      final msg = (e is StateError && e.message == 'EMPTY_ITEMS')
-          ? 'Adicione ao menos 1 item antes de salvar.'
-          : 'Erro ao salvar: $e';
-
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+      showSnackBar(
+        context: (context),
+        mensagem: 'Erro ao registrar lançamento',
+      );
     }
   }
 
@@ -159,10 +162,20 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
                 alignment: Alignment.bottomLeft,
                 child: IntrinsicWidth(
                   child: ElevatedButton.icon(
-                    onPressed: _saveBatch,
+                    onPressed: controller.isSubmitting ? null : _saveBatch,
 
-                    icon: const Icon(Icons.send),
-                    label: Text('Enviar', style: theme.textTheme.labelLarge),
+                    icon: controller.isSubmitting
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.send),
+
+                    label: Text(
+                      controller.isSubmitting ? 'Enviando...' : 'Enviar',
+                      style: theme.textTheme.labelLarge,
+                    ),
                   ),
                 ),
               ),

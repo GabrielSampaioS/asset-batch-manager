@@ -19,6 +19,8 @@ class BatchFormController {
     required this.scanQrAndCreateBatchItems,
   });
 
+  bool isSubmitting = false;
+
   final DateTime createdAt = DateTime.now();
 
   final List<BatchItems> items = [];
@@ -61,17 +63,26 @@ class BatchFormController {
       failedItems: 0,
       processedItems: 0,
       requestedBy: authService.email,
-      status: selectedStatus?.name ?? "Erro",
+      status: selectedStatus!.name, //Não pode ser vazio !
       totalItems: items.length,
     );
   }
 
   Future<void> save(AssetType assetType) async {
+    if (isSubmitting) return;
+    final batch = buildBatch(assetType);
     if (items.isEmpty) {
       throw StateError("EMPTY_ITEMS");
     }
+    if (batch.status.isEmpty) {
+      throw StateError("EMPTY_STATUS");
+    }
 
-    final batch = buildBatch(assetType);
-    await repository.saveBatch(batch: batch, items: items);
+    isSubmitting = true;
+    try {
+      await repository.saveBatch(batch: batch, items: items);
+    } finally {
+      isSubmitting = false;
+    }
   }
 }
