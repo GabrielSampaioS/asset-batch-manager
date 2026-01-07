@@ -13,21 +13,21 @@ final routes = GoRouter(
 
   refreshListenable: authService,
   redirect: (context, state) {
-    final isLogin = state.matchedLocation == '/auth/login';
+    final isAuthRoute = state.matchedLocation.startsWith('/auth');
     final isAuthenticated = authService.isAuthenticated;
 
     // se NÃO estiver logado e tentar ir para login → ok
-    if (!isAuthenticated && isLogin) {
+    if (!isAuthenticated && isAuthRoute) {
       return null;
     }
 
     // se NÃO estiver logado e tentar qualquer rota protegida
-    if (!isAuthenticated && !isLogin) {
+    if (!isAuthenticated && !isAuthRoute) {
       return '/auth/login';
     }
 
     // se estiver logado e tentar login
-    if (isAuthenticated && isLogin) {
+    if (isAuthenticated && isAuthRoute) {
       return '/home';
     }
 

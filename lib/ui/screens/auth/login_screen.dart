@@ -17,21 +17,72 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-
   final AuthController authController = AuthController(
     authRepository: FirebaseAuthRepository(),
     authProvider: authService,
   );
 
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
   bool _obscurePassword = true;
+  bool _isLoading = false;
+
+  //Regras validar no UX
+  String? _validateEmail(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Informe um e-mail';
+    }
+    if (!value.contains('@')) {
+      return 'E-mail inválido';
+    }
+    return null;
+  }
+
+  String? _validatePassword(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Informe uma senha';
+    }
+
+    if (value.length < 6) {
+      return 'A senha deve conter no mínimo 6 caracteres';
+    }
+
+    return null;
+  }
+
+  Future<void> _onLogin() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    final result = await authController.signInWithEmail(
+      email: _emailController.text,
+      password: _passwordController.text,
+    );
+
+    if (!context.mounted) return;
+
+    setState(() {
+      _isLoading = false;
+    });
+
+    switch (result) {
+      case LoginError(:final message):
+        showSnackBar(context: context, mensagem: message);
+      case LoginSuccess():
+        break;
+    }
+  }
 
   @override
   void dispose() {
-    super.dispose();
     _emailController.dispose();
     _passwordController.dispose();
+    super.dispose();
   }
 
   @override
@@ -48,6 +99,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: ListView(
               children: [
                 Brandheader(),
+                //Login com provedor
                 Row(
                   children: [
                     Expanded(
@@ -138,69 +190,75 @@ class _LoginScreenState extends State<LoginScreen> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
-                // Email
-                TextField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                    hintText: 'Digite seu email',
-                    prefixIcon: Icon(Icons.email_outlined),
-                  ),
-                ),
-                const SizedBox(height: 16),
 
-                // Senha
-                TextField(
-                  controller: _passwordController,
-                  obscureText: _obscurePassword,
-                  decoration: InputDecoration(
-                    labelText: 'Senha',
-                    hintText: 'Digite sua senha',
-                    prefixIcon: const Icon(Icons.lock_outlined),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscurePassword
-                            ? Icons.visibility
-                            : Icons.visibility_off,
+                Form(
+                  key: _formKey,
+                  child: Column(
+                    children: [
+                      // Email
+                      TextFormField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        validator: _validateEmail,
+                        decoration: const InputDecoration(
+                          labelText: 'Email',
+                          hintText: 'Digite seu email',
+                          prefixIcon: Icon(Icons.email_outlined),
+                        ),
                       ),
-                      onPressed: () {
-                        setState(() {
-                          _obscurePassword = !_obscurePassword;
-                        });
-                      },
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 32),
+                      const SizedBox(height: 16),
 
-                // Botão
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    backgroundColor: const Color(0xFF032B3A),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
-                  onPressed: () {
-                    authController.signInWithEmail(
-                      email: _emailController.text,
-                      password: _passwordController.text,
-                    ) /*
-                        .then((LoginResult result) {
-                          if (!context.mounted) return;
+                      // Senha
+                      TextFormField(
+                        controller: _passwordController,
+                        obscureText: _obscurePassword,
+                        validator: _validatePassword,
+                        decoration: InputDecoration(
+                          labelText: 'Senha',
+                          hintText: 'Digite sua senha',
+                          prefixIcon: const Icon(Icons.lock_outlined),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscurePassword
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                _obscurePassword = !_obscurePassword;
+                              });
+                            },
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 32),
 
-                          switch (result) {
-                            case LoginError(:final message):
-                              showSnackBar(context: context, mensagem: message);
-                            case LoginSuccess():
-                              print('Erro inesperado');
-                              throw UnimplementedError();
-                          }
-                        })*/;
-                  },
-                  child: Text('Entrar', style: theme.textTheme.headlineMedium),
+                      // Botão
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          backgroundColor: const Color(0xFF032B3A),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                        onPressed: _isLoading ? null : _onLogin,
+                        child: _isLoading
+                            ? const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : Text(
+                                'Entrar',
+                                style: theme.textTheme.headlineMedium,
+                              ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 8),
 

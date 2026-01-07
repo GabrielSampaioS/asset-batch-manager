@@ -45,10 +45,7 @@ class HomePage extends StatelessWidget {
           ),
         ),
 
-        title: Text(
-          'Olá, ${authService.displayName}',
-          style: theme.textTheme.headlineMedium,
-        ),
+        title: Text('Olá, ${authService.companyDomain}'),
         actions: [
           IconButton(
             tooltip: "Sair",
@@ -57,6 +54,22 @@ class HomePage extends StatelessWidget {
           ),
         ],
       ),
+
+      drawer: Drawer(
+        child: ListView(
+          children: [
+            UserAccountsDrawerHeader(
+              decoration: BoxDecoration(color: theme.colorScheme.secondary),
+              currentAccountPicture: CircleAvatar(
+                backgroundColor: Colors.white,
+              ),
+              accountName: Text(authService.displayName),
+              accountEmail: Text(authService.email),
+            ),
+          ],
+        ),
+      ),
+
       body: Padding(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
         child: GridView.builder(

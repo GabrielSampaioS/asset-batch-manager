@@ -14,8 +14,8 @@ class _LoginSsoScreenState extends State<LoginSsoScreen> {
 
   @override
   void dispose() {
-    super.dispose();
     _emailController.dispose();
+    super.dispose();
   }
 
   @override

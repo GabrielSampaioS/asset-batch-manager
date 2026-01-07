@@ -24,6 +24,10 @@ class BatchFormController {
   final List<BatchItems> items = [];
   StatusType? selectedStatus;
 
+  bool hasItemWithCode(String code) {
+    return items.any((item) => item.assetCode == code);
+  }
+
   void addItem(BatchItems item) => items.add(item);
 
   void removeItemAt(int index) => items.removeAt(index);
@@ -31,7 +35,10 @@ class BatchFormController {
   Future<void> addItemFromQr() async {
     final domainItem = await scanQrAndCreateBatchItems();
 
-    if (domainItem == null) return;
+    if (hasItemWithCode(domainItem!.code)) {
+      throw StateError('DUPLICATE_ITEM');
+    }
+    ;
 
     final model = BatchItems(
       id: const Uuid().v1(),

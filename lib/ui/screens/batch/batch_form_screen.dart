@@ -1,5 +1,6 @@
 import 'package:db_projeto/domain/enums/asset_status_rules.dart';
 import 'package:db_projeto/controller/extensions/status_type_ui.dart';
+import 'package:db_projeto/ui/components/show_snack_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:db_projeto/domain/enums/asset_type.dart';
@@ -9,7 +10,6 @@ import 'package:db_projeto/data/qr_scanner/mobile_scanner_qr_repository.dart';
 import 'package:db_projeto/domain/usecases/scan_qr_and_create_batch_item.dart';
 import 'package:db_projeto/controller/batch_form/batch_form_controller.dart';
 import 'package:db_projeto/controller/extensions/asset_type_ui.dart';
-
 
 import 'widgets/batch_items_list.dart';
 
@@ -31,9 +31,19 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
   );
 
   Future<void> _scanQrAndAddItem() async {
-    await controller.addItemFromQr();
-    if (!mounted) return;
-    setState(() {});
+    try {
+      await controller.addItemFromQr();
+      setState(() {});
+    } catch (e) {
+      if (!context.mounted) return;
+
+      final msg = (e is StateError && e.message == 'DUPLICATE_ITEM')
+          ? 'Este item já foi adicionado ao lote.'
+          : 'Erro ao ler QR Code';
+
+      /*caffoldMessenger.of(context).*/
+      showSnackBar(context: context, mensagem: msg);
+    }
   }
 
   Future<void> _saveBatch() async {

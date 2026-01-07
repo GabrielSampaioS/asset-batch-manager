@@ -1,4 +1,4 @@
-import 'package:db_projeto/app/providers/auth_provider_service.dart';
+import 'package:db_projeto/domain/entities/auth_provider_service.dart';
 import 'package:db_projeto/domain/auth/auth_repository.dart';
 import 'package:db_projeto/domain/auth/login_result.dart';
 

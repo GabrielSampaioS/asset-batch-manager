@@ -1,5 +1,7 @@
 import 'dart:convert';
-//sera que n consgui import direto ?
+
+
+// TODO: Problema de De Inversão de Dependência
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Batch {
