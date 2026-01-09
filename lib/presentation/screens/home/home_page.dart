@@ -6,7 +6,7 @@ import 'package:db_projeto/main.dart';
 import 'package:flutter/material.dart';
 import 'package:db_projeto/domain/enums/asset_type.dart';
 import 'package:db_projeto/controller/extensions/asset_type_ui.dart';
-import 'package:db_projeto/ui/components/module_card.dart';
+import 'package:db_projeto/presentation/components/module_card.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 

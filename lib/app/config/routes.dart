@@ -1,10 +1,10 @@
 import 'package:db_projeto/domain/enums/asset_type.dart';
-import 'package:db_projeto/ui/screens/auth/forgot_password_screen.dart';
-import 'package:db_projeto/ui/screens/auth/register_email_screen.dart';
-import 'package:db_projeto/ui/screens/auth/login_screen.dart';
-import 'package:db_projeto/ui/screens/auth/login_sso_screen.dart';
-import 'package:db_projeto/ui/screens/batch/batch_form_screen.dart';
-import 'package:db_projeto/ui/screens/home/home_page.dart';
+import 'package:db_projeto/presentation/screens/auth/forgot_password_screen.dart';
+import 'package:db_projeto/presentation/screens/auth/register_email_screen.dart';
+import 'package:db_projeto/presentation/screens/auth/login_screen.dart';
+import 'package:db_projeto/presentation/screens/auth/login_sso_screen.dart';
+import 'package:db_projeto/presentation/screens/batch/batch_form_screen.dart';
+import 'package:db_projeto/presentation/screens/home/home_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:db_projeto/main.dart';
 

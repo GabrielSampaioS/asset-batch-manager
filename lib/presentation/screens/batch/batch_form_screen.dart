@@ -1,6 +1,6 @@
 import 'package:db_projeto/domain/enums/asset_status_rules.dart';
 import 'package:db_projeto/controller/extensions/status_type_ui.dart';
-import 'package:db_projeto/ui/components/show_snack_bar.dart';
+import 'package:db_projeto/presentation/components/show_snack_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:db_projeto/domain/enums/asset_type.dart';

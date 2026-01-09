@@ -2,8 +2,8 @@ import 'package:db_projeto/controller/auth/auth_controller.dart';
 import 'package:db_projeto/data/auth/firebase_auth_repository.dart';
 import 'package:db_projeto/domain/auth/login_result.dart';
 import 'package:db_projeto/main.dart';
-import 'package:db_projeto/ui/components/brand_header.dart';
-import 'package:db_projeto/ui/components/show_snack_bar.dart';
+import 'package:db_projeto/presentation/components/brand_header.dart';
+import 'package:db_projeto/presentation/components/show_snack_bar.dart';
 import 'package:flutter/material.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
