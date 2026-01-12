@@ -1,6 +1,5 @@
 import 'package:db_projeto/app/factories/auth_factory.dart';
 import 'package:db_projeto/controller/auth/auth_controller.dart';
-import 'package:db_projeto/data/auth/firebase_auth_repository.dart';
 
 import 'package:db_projeto/main.dart';
 
@@ -12,7 +11,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 class HomePage extends StatefulWidget {
-  HomePage({super.key});
+  const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();

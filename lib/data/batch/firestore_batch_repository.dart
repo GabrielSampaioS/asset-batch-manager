@@ -12,7 +12,8 @@ class FirestoreBatchRepository implements BatchRepository {
     required Batch batch,
     required List<BatchItems> items,
   }) async {
-    final batchRef = db.collection("Batch").doc(batch.id);
+    final company = batch.companyId;
+    final batchRef = db.collection(company).doc(batch.id);
 
     final writeBatch = db.batch();
     writeBatch.set(batchRef, batch.toMap());

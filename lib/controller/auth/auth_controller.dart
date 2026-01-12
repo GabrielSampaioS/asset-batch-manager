@@ -1,9 +1,9 @@
 import 'package:db_projeto/domain/auth/login_result.dart';
-import 'package:db_projeto/domain/usecases/recover_password.dart';
-import 'package:db_projeto/domain/usecases/sign_in_with_email.dart';
-import 'package:db_projeto/domain/usecases/sign_in_with_google.dart';
-import 'package:db_projeto/domain/usecases/sign_out.dart';
-import 'package:db_projeto/domain/usecases/sign_up_with_email.dart';
+import 'package:db_projeto/domain/auth/usecases/recover_password.dart';
+import 'package:db_projeto/domain/auth/usecases/sign_in_with_email.dart';
+import 'package:db_projeto/domain/auth/usecases/sign_in_with_google.dart';
+import 'package:db_projeto/domain/auth/usecases/sign_out.dart';
+import 'package:db_projeto/domain/auth/usecases/sign_up_with_email.dart';
 
 class AuthController {
   //User case

@@ -1,13 +1,10 @@
+import 'package:db_projeto/app/factories/batch_factory.dart';
 import 'package:db_projeto/domain/enums/asset_status_rules.dart';
 import 'package:db_projeto/controller/extensions/status_type_ui.dart';
 import 'package:db_projeto/presentation/components/show_snack_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:db_projeto/domain/enums/asset_type.dart';
 import 'package:db_projeto/domain/enums/status_type.dart';
-import 'package:db_projeto/data/batch/firestore_batch_repository.dart';
-import 'package:db_projeto/data/qr_scanner/mobile_scanner_qr_repository.dart';
-import 'package:db_projeto/domain/usecases/scan_qr_and_create_batch_item.dart';
 import 'package:db_projeto/controller/batch_form/batch_form_controller.dart';
 import 'package:db_projeto/controller/extensions/asset_type_ui.dart';
 
@@ -23,12 +20,13 @@ class BatchFormScreen extends StatefulWidget {
 }
 
 class _BatchFormScreenState extends State<BatchFormScreen> {
-  late final BatchFormController controller = BatchFormController(
-    repository: FirestoreBatchRepository(FirebaseFirestore.instance),
-    scanQrAndCreateBatchItems: ScanQrAndCreateBatchItem(
-      MobileScannerQrRepository(),
-    ),
-  );
+  late final BatchFormController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = BatchFactory.create();
+  }
 
   Future<void> _scanQrAndAddItem() async {
     try {
@@ -48,7 +46,7 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
 
   Future<void> _saveBatch() async {
     try {
-      await controller.save(widget.assetType);
+      await controller.submit(widget.assetType);
 
       if (!mounted) return;
 

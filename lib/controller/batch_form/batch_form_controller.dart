@@ -1,86 +1,87 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:db_projeto/domain/batch/usecases/save_batch.dart';
+import 'package:db_projeto/domain/entities/batch_item.dart';
 import 'package:db_projeto/main.dart';
 import 'package:uuid/uuid.dart';
-
 import 'package:db_projeto/app/models/batch.dart';
 import 'package:db_projeto/app/models/batch_itens.dart';
 import 'package:db_projeto/domain/enums/asset_type.dart';
 import 'package:db_projeto/domain/enums/status_type.dart';
-import 'package:db_projeto/domain/usecases/scan_qr_and_create_batch_item.dart';
-
-import '../../domain/batch/batch_repository.dart';
+import 'package:db_projeto/domain/qr_scanner/usercases/scan_qr_and_create_batch_item.dart';
 
 class BatchFormController {
-  final BatchRepository repository;
-  final ScanQrAndCreateBatchItem scanQrAndCreateBatchItems;
+  final SaveBatch saveBatch;
+  final ScanQrAndCreateBatchItem scanQrAndCreateBatchItem;
 
   BatchFormController({
-    required this.repository,
-    required this.scanQrAndCreateBatchItems,
+    required this.saveBatch,
+    required this.scanQrAndCreateBatchItem,
   });
 
+  // =====================
+  // Estado da tela
+  // =====================
   bool isSubmitting = false;
-
   final DateTime createdAt = DateTime.now();
-
   final List<BatchItems> items = [];
   StatusType? selectedStatus;
 
-  bool hasItemWithCode(String code) {
-    return items.any((item) => item.assetCode == code);
-  }
-
-  void addItem(BatchItems item) => items.add(item);
-
-  void removeItemAt(int index) => items.removeAt(index);
-
-  Future<void> addItemFromQr() async {
-    final domainItem = await scanQrAndCreateBatchItems();
-
-    if (hasItemWithCode(domainItem!.code)) {
+  // =====================
+  // Private helpers
+  // =====================
+  void _validateNotDuplicate(String code) {
+    if (items.any((item) => item.assetCode == code)) {
       throw StateError('DUPLICATE_ITEM');
     }
-    ;
+  }
 
-    final model = BatchItems(
+  void _addItemToList(BatchItem domainItem) {
+    items.add(_mapToBatchItem(domainItem));
+  }
+
+  BatchItems _mapToBatchItem(BatchItem domainItem) {
+    return BatchItems(
       id: const Uuid().v1(),
       assetCode: domainItem.code,
       errorReason: 'NoError',
       validationStatus: 'NoValidationYet',
     );
-
-    items.add(model);
   }
 
-  Batch buildBatch(AssetType assetType) {
-    final batchId = const Uuid().v1();
-
+  Batch _buildBatch(AssetType assetType) {
     return Batch(
-      id: batchId,
+      id: const Uuid().v1(),
       assetType: assetType.name,
       companyId: authService.companyDomain,
       createdAt: Timestamp.fromDate(createdAt),
-      failedItems: 0,
-      processedItems: 0,
       requestedBy: authService.email,
-      status: selectedStatus!.name, //Não pode ser vazio !
+      status: selectedStatus!.name,
       totalItems: items.length,
+      processedItems: 0,
+      failedItems: 0,
     );
   }
 
-  Future<void> save(AssetType assetType) async {
+  // =====================
+  // UI actions
+  // =====================
+
+  void removeItemAt(int index) => items.removeAt(index);
+
+  Future<void> addItemFromQr() async {
+    final domainItem = await scanQrAndCreateBatchItem();
+
+    _validateNotDuplicate(domainItem!.code);
+    _addItemToList(domainItem);
+  }
+
+  Future<void> submit(AssetType assetType) async {
     if (isSubmitting) return;
-    final batch = buildBatch(assetType);
-    if (items.isEmpty) {
-      throw StateError("EMPTY_ITEMS");
-    }
-    if (batch.status.isEmpty) {
-      throw StateError("EMPTY_STATUS");
-    }
 
     isSubmitting = true;
     try {
-      await repository.saveBatch(batch: batch, items: items);
+      final batch = _buildBatch(assetType);
+      await saveBatch(batch: batch, items: items);
     } finally {
       isSubmitting = false;
     }
