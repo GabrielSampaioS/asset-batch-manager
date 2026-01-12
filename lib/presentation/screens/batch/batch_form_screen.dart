@@ -28,10 +28,15 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
     controller = BatchFactory.create();
   }
 
+  @override
+  void dispose() {
+    controller.disposeController();
+    super.dispose();
+  }
+
   Future<void> _scanQrAndAddItem() async {
     try {
       await controller.addItemFromQr();
-      setState(() {});
     } catch (e) {
       if (!context.mounted) return;
 
@@ -72,115 +77,122 @@ class _BatchFormScreenState extends State<BatchFormScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final itemsCount = controller.items.length;
     String assetTypeTitle = widget.assetType.title;
 
-    return Scaffold(
-      appBar: AppBar(
-        elevation: 2,
-        toolbarHeight: 56,
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, _) {
+        final itemsCount = controller.items.length;
+        return Scaffold(
+          appBar: AppBar(
+            elevation: 2,
+            toolbarHeight: 56,
 
-        backgroundColor: theme.colorScheme.secondary,
-        title: Text(assetTypeTitle, style: theme.textTheme.headlineMedium),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+            backgroundColor: theme.colorScheme.secondary,
+            title: Text(assetTypeTitle, style: theme.textTheme.headlineMedium),
+          ),
+          floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
 
-      floatingActionButton: FloatingActionButton(
-        onPressed: _scanQrAndAddItem,
+          floatingActionButton: FloatingActionButton(
+            onPressed: _scanQrAndAddItem,
 
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
-        elevation: 2,
+            backgroundColor: theme.colorScheme.primary,
+            foregroundColor: theme.colorScheme.onPrimary,
+            elevation: 2,
 
-        child: const Icon(Icons.qr_code_scanner),
-      ),
+            child: const Icon(Icons.qr_code_scanner),
+          ),
 
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+          body: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Itens ($itemsCount)',
+                  Row(
+                    children: [
+                      Text(
+                        'Itens ($itemsCount)',
 
-                    style: theme.textTheme.titleSmall,
-                  ),
-
-                  const Spacer(),
-
-                  SizedBox(
-                    width: 180,
-                    child: DropdownButtonFormField<StatusType>(
-                      initialValue: controller.selectedStatus,
-                      isDense: true,
-
-                      decoration: const InputDecoration(
-                        labelText: 'Status',
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 10,
-                        ),
+                        style: theme.textTheme.titleSmall,
                       ),
 
-                      items: widget.assetType.allowedStatus.map((status) {
-                        return DropdownMenuItem(
-                          value: status,
-                          child: Text(
-                            status.label,
-                            style: theme.textTheme.bodySmall,
+                      const Spacer(),
+
+                      SizedBox(
+                        width: 180,
+                        child: DropdownButtonFormField<StatusType>(
+                          initialValue: controller.selectedStatus,
+                          isDense: true,
+
+                          decoration: const InputDecoration(
+                            labelText: 'Status',
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 10,
+                            ),
                           ),
-                        );
-                      }).toList(),
-                      onChanged: (value) {
-                        setState(() {
-                          controller.selectedStatus = value;
-                        });
+
+                          items: widget.assetType.allowedStatus.map((status) {
+                            return DropdownMenuItem(
+                              value: status,
+                              child: Text(
+                                status.label,
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: (value) {
+                            setState(() {
+                              controller.selectedStatus = value;
+                            });
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  /// Lista de itens
+                  Expanded(
+                    child: BatchItemsList(
+                      items: controller.items,
+                      onRemove: (index) {
+                        setState(() => controller.removeItemAt(index));
                       },
+                    ),
+                  ),
+
+                  Align(
+                    alignment: Alignment.bottomLeft,
+                    child: IntrinsicWidth(
+                      child: ElevatedButton.icon(
+                        onPressed: controller.isSubmitting ? null : _saveBatch,
+
+                        icon: controller.isSubmitting
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.send),
+
+                        label: Text(
+                          controller.isSubmitting ? 'Enviando...' : 'Enviar',
+                          style: theme.textTheme.labelLarge,
+                        ),
+                      ),
                     ),
                   ),
                 ],
               ),
-
-              const SizedBox(height: 12),
-
-              /// Lista de itens
-              Expanded(
-                child: BatchItemsList(
-                  items: controller.items,
-                  onRemove: (index) {
-                    setState(() => controller.removeItemAt(index));
-                  },
-                ),
-              ),
-
-              Align(
-                alignment: Alignment.bottomLeft,
-                child: IntrinsicWidth(
-                  child: ElevatedButton.icon(
-                    onPressed: controller.isSubmitting ? null : _saveBatch,
-
-                    icon: controller.isSubmitting
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.send),
-
-                    label: Text(
-                      controller.isSubmitting ? 'Enviando...' : 'Enviar',
-                      style: theme.textTheme.labelLarge,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

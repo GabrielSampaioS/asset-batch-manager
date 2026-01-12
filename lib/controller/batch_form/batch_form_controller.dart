@@ -2,14 +2,16 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:db_projeto/domain/batch/usecases/save_batch.dart';
 import 'package:db_projeto/domain/entities/batch_item.dart';
 import 'package:db_projeto/main.dart';
+import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
 import 'package:db_projeto/app/models/batch.dart';
 import 'package:db_projeto/app/models/batch_itens.dart';
 import 'package:db_projeto/domain/enums/asset_type.dart';
 import 'package:db_projeto/domain/enums/status_type.dart';
 import 'package:db_projeto/domain/qr_scanner/usercases/scan_qr_and_create_batch_item.dart';
+import 'package:db_projeto/domain/qr_scanner/scanner_input.dart';
 
-class BatchFormController {
+class BatchFormController extends ChangeNotifier {
   final SaveBatch saveBatch;
   final ScanQrAndCreateBatchItem scanQrAndCreateBatchItem;
 
@@ -31,6 +33,7 @@ class BatchFormController {
   // =====================
   void _validateNotDuplicate(String code) {
     if (items.any((item) => item.assetCode == code)) {
+      print("duplicaod");
       throw StateError('DUPLICATE_ITEM');
     }
   }
@@ -66,13 +69,9 @@ class BatchFormController {
   // UI actions
   // =====================
 
-  void removeItemAt(int index) => items.removeAt(index);
-
-  Future<void> addItemFromQr() async {
-    final domainItem = await scanQrAndCreateBatchItem();
-
-    _validateNotDuplicate(domainItem!.code);
-    _addItemToList(domainItem);
+  void removeItemAt(int index) {
+    items.removeAt(index);
+    notifyListeners();
   }
 
   Future<void> submit(AssetType assetType) async {
@@ -85,5 +84,39 @@ class BatchFormController {
     } finally {
       isSubmitting = false;
     }
+  }
+
+  // =====================
+  // ZEBRA
+  // =====================
+  Future<void> addItemFromCode(String code) async {
+    _validateNotDuplicate(code);
+    final domainItem = BatchItem(code: code);
+    _addItemToList(domainItem);
+    notifyListeners();
+  }
+
+  final List<ScannerInput> _disposables = [];
+
+  void registerDisposable(ScannerInput disposable) {
+    _disposables.add(disposable);
+  }
+
+  Future<void> disposeController() async {
+    for (final d in _disposables) {
+      await d.dispose();
+    }
+    _disposables.clear();
+  }
+
+  // =====================
+  // Camerâ padrão
+  // =====================
+  Future<void> addItemFromQr() async {
+    final domainItem = await scanQrAndCreateBatchItem();
+
+    _validateNotDuplicate(domainItem!.code);
+    _addItemToList(domainItem);
+    notifyListeners();
   }
 }

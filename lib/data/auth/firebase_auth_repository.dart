@@ -1,5 +1,5 @@
 import 'package:db_projeto/domain/auth/auth_repository.dart';
-import 'package:db_projeto/app/services/auth_provider_service.dart';
+import 'package:db_projeto/domain/entities/auth_provider_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:db_projeto/domain/auth/name_from_email.dart';
