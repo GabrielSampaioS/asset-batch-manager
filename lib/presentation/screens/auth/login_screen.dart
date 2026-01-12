@@ -1,13 +1,15 @@
+import 'package:db_projeto/app/factories/auth_factory.dart';
 import 'package:db_projeto/controller/auth/auth_controller.dart';
-import 'package:db_projeto/data/auth/firebase_auth_repository.dart';
+
 import 'package:db_projeto/domain/auth/login_result.dart';
+import 'package:db_projeto/main.dart';
+
 import 'package:db_projeto/presentation/components/brand_header.dart';
 import 'package:db_projeto/presentation/components/divider_with_text.dart';
 import 'package:db_projeto/presentation/components/show_snack_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:db_projeto/main.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -17,10 +19,13 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final AuthController authController = AuthController(
-    authRepository: FirebaseAuthRepository(),
-    authProvider: authService,
-  );
+  late final AuthController authController;
+
+  @override
+  void initState() {
+    super.initState();
+    authController = AuthFactory.create(authService);
+  }
 
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();

@@ -1,67 +1,49 @@
-import 'package:db_projeto/domain/entities/auth_provider_service.dart';
-import 'package:db_projeto/domain/auth/auth_repository.dart';
 import 'package:db_projeto/domain/auth/login_result.dart';
+import 'package:db_projeto/domain/usecases/recover_password.dart';
+import 'package:db_projeto/domain/usecases/sign_in_with_email.dart';
+import 'package:db_projeto/domain/usecases/sign_in_with_google.dart';
+import 'package:db_projeto/domain/usecases/sign_out.dart';
+import 'package:db_projeto/domain/usecases/sign_up_with_email.dart';
 
 class AuthController {
-  final AuthRepository authRepository;
-  final AuthProviderService authProvider;
+  //User case
+  final SignInWithEmail signInWithEmail;
+  final SignUpWithEmail signUpWithEmail;
+  final RecoverPassword recoverPassword;
+  final SignInWithGoogle signInWithGoogle;
+  final SignOut signOut;
 
-  AuthController({required this.authRepository, required this.authProvider});
+  AuthController({
+    required this.signInWithEmail,
+    required this.signUpWithEmail,
+    required this.recoverPassword,
+    required this.signInWithGoogle,
+    required this.signOut,
+  });
 
-  Future<LoginResult> loginWithGoogle() async {
-    final error = await authRepository.signInWithGoogle();
-
-    if (error != null) {
-      return LoginError(error);
-    }
-
-    return const LoginSuccess();
+  Future<LoginResult> loginWithGoogle() {
+    return signInWithGoogle();
   }
 
-  Future<LoginResult> signUpWithEmail({
+  Future<LoginResult> register({
     required String email,
     required String password,
-  }) async {
-    final error = await authRepository.signUpWithEmail(
-      email: email,
-      password: password,
-    );
-
-    if (error != null) {
-      return LoginError(error);
-    }
-    return const LoginSuccess();
+  }) {
+    return signUpWithEmail(email: email, password: password);
   }
 
-  Future<LoginResult> signInWithEmail({
+  Future<LoginResult> loginWithEmail({
     required String email,
     required String password,
-  }) async {
-    final error = await authRepository.signInWithEmail(
-      email: email,
-      password: password,
-    );
-    if (error != null) {
-      return LoginError(error);
-    }
-    return const LoginSuccess();
+  }) {
+    return signInWithEmail(email: email, password: password);
   }
 
-  Future<LoginResult> recoverPassword({required String email}) async {
-    final error = await authRepository.recoverPassword(email: email);
-
-    if (error != null) {
-      return LoginError(error);
-    }
-    return LoginSuccess();
+  Future<LoginResult> recover({required String email}) {
+    return recoverPassword(email: email);
   }
 
-  Future<LoginResult> signOut() async {
-    final error = await authRepository.signOut();
-
-    if (error != null) {
-      return LoginError(error);
-    }
-    return LoginSuccess();
+  Future<LoginResult> logout() {
+    return signOut();
   }
 }

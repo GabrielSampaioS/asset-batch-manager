@@ -1,5 +1,5 @@
+import 'package:db_projeto/app/factories/auth_factory.dart';
 import 'package:db_projeto/controller/auth/auth_controller.dart';
-import 'package:db_projeto/data/auth/firebase_auth_repository.dart';
 import 'package:db_projeto/domain/auth/login_result.dart';
 import 'package:db_projeto/main.dart';
 import 'package:db_projeto/presentation/components/brand_header.dart';
@@ -15,15 +15,12 @@ class RegisterEmailScreen extends StatefulWidget {
 }
 
 class _RegisterEmailScreenState extends State<RegisterEmailScreen> {
-  // TODO: Remover criação do AuthController das telas.
-  // Injetar AuthController via construtor (ex: routes ou main)
-  // para reduzir acoplamento da UI com implementações concretas.
-  // TODAS as telas estão nesse formato
-
-  final AuthController authController = AuthController(
-    authRepository: FirebaseAuthRepository(),
-    authProvider: authService,
-  );
+  late final AuthController authController;
+  @override
+  void initState() {
+    super.initState();
+    authController = AuthFactory.create(authService);
+  }
 
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();

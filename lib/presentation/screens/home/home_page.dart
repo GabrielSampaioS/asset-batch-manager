@@ -1,3 +1,4 @@
+import 'package:db_projeto/app/factories/auth_factory.dart';
 import 'package:db_projeto/controller/auth/auth_controller.dart';
 import 'package:db_projeto/data/auth/firebase_auth_repository.dart';
 
@@ -10,13 +11,20 @@ import 'package:db_projeto/presentation/components/module_card.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   HomePage({super.key});
 
-  final AuthController authController = AuthController(
-    authRepository: FirebaseAuthRepository(),
-    authProvider: authService,
-  );
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  late final AuthController authController;
+  @override
+  void initState() {
+    super.initState();
+    authController = AuthFactory.create(authService);
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -1,4 +1,5 @@
 import 'package:db_projeto/domain/auth/auth_repository.dart';
+import 'package:db_projeto/domain/entities/auth_provider_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:db_projeto/domain/auth/name_from_email.dart';
@@ -7,7 +8,7 @@ class FirebaseAuthRepository implements AuthRepository {
   final FirebaseAuth _firebaseAuth;
   final GoogleSignIn _googleSignIn;
 
-  FirebaseAuthRepository({
+  FirebaseAuthRepository(AuthProviderService authProvider, {
     FirebaseAuth? firebaseAuth,
     GoogleSignIn? googleSignIn,
   }) : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance,
