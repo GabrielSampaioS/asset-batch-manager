@@ -1,12 +1,12 @@
 import 'package:db_projeto/app/factories/batch_factory.dart';
 import 'package:db_projeto/domain/enums/asset_status_rules.dart';
-import 'package:db_projeto/controller/extensions/status_type_ui.dart';
+import 'package:db_projeto/presentation/extensions/status_type_ui.dart';
 import 'package:db_projeto/presentation/components/show_snack_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:db_projeto/domain/enums/asset_type.dart';
 import 'package:db_projeto/domain/enums/status_type.dart';
 import 'package:db_projeto/controller/batch_form/batch_form_controller.dart';
-import 'package:db_projeto/controller/extensions/asset_type_ui.dart';
+import 'package:db_projeto/presentation/extensions/asset_type_ui.dart';
 
 import 'widgets/batch_items_list.dart';
 
