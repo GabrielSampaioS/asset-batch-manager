@@ -1,11 +1,15 @@
 import 'package:db_projeto/app/factories/auth_factory.dart';
-import 'package:db_projeto/controller/auth/auth_controller.dart';
-import 'package:db_projeto/domain/auth/login_result.dart';
+import 'package:db_projeto/application/auth/auth_controller.dart';
+import 'package:db_projeto/domain/auth/result_sealed/login_result.dart';
 import 'package:db_projeto/main.dart';
 import 'package:db_projeto/presentation/components/brand_header.dart';
+import 'package:db_projeto/presentation/components/inputs/company_input.dart';
+import 'package:db_projeto/presentation/components/inputs/confirm_password_input.dart';
+import 'package:db_projeto/presentation/components/inputs/email_input.dart';
+import 'package:db_projeto/presentation/components/inputs/password_input.dart';
 import 'package:db_projeto/presentation/components/show_snack_bar.dart';
+import 'package:db_projeto/presentation/screens/auth/login_error_mapper.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 class RegisterEmailScreen extends StatefulWidget {
   const RegisterEmailScreen({super.key});
@@ -23,6 +27,7 @@ class _RegisterEmailScreenState extends State<RegisterEmailScreen> {
   }
 
   final _formKey = GlobalKey<FormState>();
+  final _companyController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
@@ -31,36 +36,6 @@ class _RegisterEmailScreenState extends State<RegisterEmailScreen> {
   bool _obscureConfirmPassword = true;
   bool _isLoading = false;
 
-  //Regras validar no UX
-  String? _validateEmail(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Informe um e-mail';
-    }
-    if (!value.contains('@')) {
-      return 'E-mail inválido';
-    }
-    return null;
-  }
-
-  String? _validatePassord(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Informe uma senha';
-    }
-
-    if (value.length < 6) {
-      return 'A senha deve conter no mínimo 6 caracteres';
-    }
-
-    return null;
-  }
-
-  String? _validateConfirmPassword(String? password, String? passwordConfirm) {
-    if (password != passwordConfirm) {
-      return 'As senhas não coincidem';
-    }
-    return null;
-  }
-
   Future<void> _onRegister() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -68,7 +43,8 @@ class _RegisterEmailScreenState extends State<RegisterEmailScreen> {
       _isLoading = true;
     });
 
-    final result = await authController.signUpWithEmail(
+    final result = await authController.register(
+      company: _companyController.text,
       email: _emailController.text,
       password: _passwordController.text,
     );
@@ -80,10 +56,14 @@ class _RegisterEmailScreenState extends State<RegisterEmailScreen> {
     });
 
     switch (result) {
-      case LoginError(:final message):
-        showSnackBar(context: context, mensagem: message);
       case LoginSuccess():
-        context.goNamed('/auth/home');
+        break;
+
+      case LoginAuthError():
+      case CompanyError():
+      case RecoverPasswordResult():
+        final message = mapLoginResultToMessage(result);
+        showSnackBar(context: context, mensagem: message);
     }
   }
 
@@ -114,12 +94,25 @@ class _RegisterEmailScreenState extends State<RegisterEmailScreen> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
+                TextFormField(
+                  controller: _companyController,
+                  keyboardType: TextInputType.emailAddress,
+
+                  validator: validateCompany,
+
+                  decoration: const InputDecoration(
+                    labelText: 'Empresa',
+                    hintText: 'Digite o nome da empresa',
+                    prefixIcon: Icon(Icons.business_outlined),
+                  ),
+                ),
+                const SizedBox(height: 16),
 
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
 
-                  validator: _validateEmail,
+                  validator: validateEmail,
 
                   decoration: const InputDecoration(
                     labelText: 'Email',
@@ -133,7 +126,7 @@ class _RegisterEmailScreenState extends State<RegisterEmailScreen> {
                 TextFormField(
                   controller: _passwordController,
                   obscureText: _obscurePassword,
-                  validator: _validatePassord,
+                  validator: validatePassword,
 
                   decoration: InputDecoration(
                     labelText: 'Senha',
@@ -159,7 +152,7 @@ class _RegisterEmailScreenState extends State<RegisterEmailScreen> {
                   controller: _confirmPasswordController,
                   obscureText: _obscureConfirmPassword,
 
-                  validator: (value) => _validateConfirmPassword(
+                  validator: (value) => validateConfirmPassword(
                     _passwordController.text,
                     _confirmPasswordController.text,
                   ),

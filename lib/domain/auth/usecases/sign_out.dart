@@ -1,5 +1,5 @@
 import 'package:db_projeto/domain/auth/auth_repository.dart';
-import 'package:db_projeto/domain/auth/login_result.dart';
+import 'package:db_projeto/domain/auth/result_sealed/login_result.dart';
 
 class SignOut {
   final AuthRepository repository;
@@ -9,9 +9,9 @@ class SignOut {
   Future<LoginResult> call() async {
     final error = await repository.signOut();
 
-    if (error != null) {
-      return LoginError(error);
-    }
+    //if (error == '' ) {
+    //return LoginError(error);
+    //}
     return LoginSuccess();
   }
 }

@@ -1,15 +1,23 @@
+// todo retornar AuthResult no lugar da string
+import 'package:db_projeto/domain/auth/result_sealed/login_result.dart';
+import 'package:db_projeto/domain/enums/auth_provider.dart';
+
 abstract class AuthRepository {
-  Future<String?> signInWithGoogle();
-  Future<bool> signInWithMicrosoft();
-  Future<bool> signInWithSSO();
-  Future<String?> signUpWithEmail({
+  Future<LoginResult> signInWithEmail({
+    required String company,
     required String email,
     required String password,
   });
-  Future<String?> signInWithEmail({
+
+  Future<LoginResult> signUpWithEmail({
+    required String company,
     required String email,
     required String password,
   });
-  Future<String?> recoverPassword({required String email});
-  Future<String?> signOut();
+
+  Future<String> signInWithProvider(AuthProvider provider);
+
+  Future<LoginResult> recoverPassword({required String email});
+
+  Future<String> signOut();
 }

@@ -5,7 +5,7 @@ import 'package:db_projeto/presentation/components/show_snack_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:db_projeto/domain/enums/asset_type.dart';
 import 'package:db_projeto/domain/enums/status_type.dart';
-import 'package:db_projeto/controller/batch_form/batch_form_controller.dart';
+import 'package:db_projeto/application/batch_form/batch_form_controller.dart';
 import 'package:db_projeto/presentation/extensions/asset_type_ui.dart';
 
 import 'widgets/batch_items_list.dart';

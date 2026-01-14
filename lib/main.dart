@@ -1,5 +1,5 @@
 import 'package:db_projeto/app/app.dart';
-import 'package:db_projeto/domain/entities/auth_provider_service.dart';
+import 'package:db_projeto/domain/auth/entities/auth_provider_service.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';

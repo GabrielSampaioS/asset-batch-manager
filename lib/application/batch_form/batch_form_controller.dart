@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:db_projeto/domain/batch/usecases/save_batch.dart';
-import 'package:db_projeto/domain/entities/batch_item.dart';
+import 'package:db_projeto/domain/batch/entities/batch_item.dart';
 import 'package:db_projeto/main.dart';
 import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
@@ -56,6 +56,7 @@ class BatchFormController extends ChangeNotifier {
       id: const Uuid().v1(),
       assetType: assetType.name,
       companyId: authService.companyDomain,
+      //TODO: timestamp é firebase
       createdAt: Timestamp.fromDate(createdAt),
       requestedBy: authService.email,
       status: selectedStatus!.name,

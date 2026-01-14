@@ -1,12 +1,16 @@
 import 'package:db_projeto/app/factories/auth_factory.dart';
-import 'package:db_projeto/controller/auth/auth_controller.dart';
+import 'package:db_projeto/application/auth/auth_controller.dart';
 
-import 'package:db_projeto/domain/auth/login_result.dart';
+import 'package:db_projeto/domain/auth/result_sealed/login_result.dart';
 import 'package:db_projeto/main.dart';
 
 import 'package:db_projeto/presentation/components/brand_header.dart';
 import 'package:db_projeto/presentation/components/divider_with_text.dart';
+import 'package:db_projeto/presentation/components/inputs/company_input.dart';
+import 'package:db_projeto/presentation/components/inputs/email_input.dart';
+import 'package:db_projeto/presentation/components/inputs/password_input.dart';
 import 'package:db_projeto/presentation/components/show_snack_bar.dart';
+import 'package:db_projeto/presentation/screens/auth/login_error_mapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -28,34 +32,12 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   final _formKey = GlobalKey<FormState>();
+  final _companyController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   bool _obscurePassword = true;
   bool _isLoading = false;
-
-  //Regras validar no UX
-  String? _validateEmail(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Informe um e-mail';
-    }
-    if (!value.contains('@')) {
-      return 'E-mail inválido';
-    }
-    return null;
-  }
-
-  String? _validatePassword(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Informe uma senha';
-    }
-
-    if (value.length < 6) {
-      return 'A senha deve conter no mínimo 6 caracteres';
-    }
-
-    return null;
-  }
 
   Future<void> _onLogin() async {
     if (!_formKey.currentState!.validate()) return;
@@ -64,7 +46,8 @@ class _LoginScreenState extends State<LoginScreen> {
       _isLoading = true;
     });
 
-    final result = await authController.signInWithEmail(
+    final result = await authController.loginWithEmail(
+      company: _companyController.text,
       email: _emailController.text,
       password: _passwordController.text,
     );
@@ -76,10 +59,14 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     switch (result) {
-      case LoginError(:final message):
-        showSnackBar(context: context, mensagem: message);
       case LoginSuccess():
         break;
+
+      case LoginAuthError():
+      case CompanyError():
+      case RecoverPasswordResult():
+        final message = mapLoginResultToMessage(result);
+        showSnackBar(context: context, mensagem: message);
     }
   }
 
@@ -118,7 +105,11 @@ class _LoginScreenState extends State<LoginScreen> {
                             switch (result) {
                               case LoginSuccess():
                                 break;
-                              case LoginError(:final message):
+
+                              case LoginAuthError():
+                              case CompanyError():
+                              case RecoverPasswordResult():
+                                final message = mapLoginResultToMessage(result);
                                 showSnackBar(
                                   context: context,
                                   mensagem: message,
@@ -200,11 +191,24 @@ class _LoginScreenState extends State<LoginScreen> {
                   key: _formKey,
                   child: Column(
                     children: [
+                      //Empresa
+                      TextFormField(
+                        controller: _companyController,
+                        keyboardType: TextInputType.text,
+                        validator: validateCompany,
+                        decoration: const InputDecoration(
+                          labelText: 'Empresa',
+                          hintText: 'Digite o nome da empresa',
+                          prefixIcon: Icon(Icons.business_outlined),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+
                       // Email
                       TextFormField(
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
-                        validator: _validateEmail,
+                        validator: validateEmail,
                         decoration: const InputDecoration(
                           labelText: 'Email',
                           hintText: 'Digite seu email',
@@ -217,7 +221,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       TextFormField(
                         controller: _passwordController,
                         obscureText: _obscurePassword,
-                        validator: _validatePassword,
+                        validator: validatePassword,
                         decoration: InputDecoration(
                           labelText: 'Senha',
                           hintText: 'Digite sua senha',

@@ -1,4 +1,4 @@
-import 'package:db_projeto/domain/auth/login_result.dart';
+import 'package:db_projeto/domain/auth/result_sealed/login_result.dart';
 import 'package:db_projeto/domain/auth/usecases/recover_password.dart';
 import 'package:db_projeto/domain/auth/usecases/sign_in_with_email.dart';
 import 'package:db_projeto/domain/auth/usecases/sign_in_with_google.dart';
@@ -26,17 +26,19 @@ class AuthController {
   }
 
   Future<LoginResult> register({
+    required String company,
     required String email,
     required String password,
   }) {
-    return signUpWithEmail(email: email, password: password);
+    return signUpWithEmail(company: company, email: email, password: password);
   }
 
   Future<LoginResult> loginWithEmail({
+    required String company,
     required String email,
     required String password,
   }) {
-    return signInWithEmail(email: email, password: password);
+    return signInWithEmail(company: company, email: email, password: password);
   }
 
   Future<LoginResult> recover({required String email}) {

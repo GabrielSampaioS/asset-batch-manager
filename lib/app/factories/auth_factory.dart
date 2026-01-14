@@ -1,6 +1,6 @@
-import 'package:db_projeto/controller/auth/auth_controller.dart';
+import 'package:db_projeto/application/auth/auth_controller.dart';
 import 'package:db_projeto/data/auth/firebase_auth_repository.dart';
-import 'package:db_projeto/domain/entities/auth_provider_service.dart';
+import 'package:db_projeto/domain/auth/entities/auth_provider_service.dart';
 import 'package:db_projeto/domain/auth/usecases/recover_password.dart';
 import 'package:db_projeto/domain/auth/usecases/sign_in_with_email.dart';
 import 'package:db_projeto/domain/auth/usecases/sign_in_with_google.dart';

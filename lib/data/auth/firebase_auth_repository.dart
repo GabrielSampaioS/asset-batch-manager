@@ -1,134 +1,233 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:db_projeto/domain/auth/auth_repository.dart';
-import 'package:db_projeto/domain/entities/auth_provider_service.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:db_projeto/domain/auth/result_sealed/login_result.dart';
+import 'package:db_projeto/domain/auth/entities/auth_provider_service.dart';
+import 'package:db_projeto/domain/enums/auth_provider.dart';
+import 'package:firebase_auth/firebase_auth.dart' hide AuthProvider;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:db_projeto/domain/auth/name_from_email.dart';
 
 class FirebaseAuthRepository implements AuthRepository {
   final FirebaseAuth _firebaseAuth;
-  final GoogleSignIn _googleSignIn;
+  final FirebaseFirestore _firestore;
 
-  FirebaseAuthRepository(AuthProviderService authProvider, {
+  FirebaseAuthRepository(
+    AuthProviderService authProvider, {
     FirebaseAuth? firebaseAuth,
-    GoogleSignIn? googleSignIn,
+    FirebaseFirestore? firestore,
   }) : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance,
-       _googleSignIn = googleSignIn ?? GoogleSignIn.instance;
+       _firestore = firestore ?? FirebaseFirestore.instance;
 
+  // =========================
+  // SIGN UP - OK
+  // =========================
   @override
-  Future<String?> signInWithGoogle() async {
+  Future<LoginResult> signUpWithEmail({
+    required String company,
+    required String email,
+    required String password,
+  }) async {
+    //validar empresa + dominio
+    final accessResult = await validateCompanyAndEmail(
+      companyId: company,
+      email: email,
+    );
+
+    switch (accessResult) {
+      case CompanyNotFound():
+        return const CompanyNotFound();
+
+      case CompanyDomainNotAllowed():
+        return const CompanyDomainNotAllowed();
+
+      case CompanyMisconfigured():
+        return const CompanyMisconfigured();
+
+      case CompanyAcessAlowed():
+        break;
+    }
+
+    // Criar user
+
     try {
-      // 1. Inicializa
-      await _googleSignIn.initialize();
-
-      // 2. Inicia autenticação
-      final GoogleSignInAccount user = await _googleSignIn.authenticate();
-
-      // 3. Obtém tokens
-      final GoogleSignInAuthentication auth = user.authentication;
-
-      // 4. Cria credencial Firebase
-      final credential = GoogleAuthProvider.credential(
-        idToken: auth.idToken,
-        //accessToken: auth.accessToken,
+      final userCredential = await _firebaseAuth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
       );
 
-      // 5. Login no Firebase
-      await _firebaseAuth.signInWithCredential(credential);
+      final name = nameFromEmail(email);
+      await userCredential.user?.updateDisplayName(name);
+
+      return const LoginSuccess();
     } on FirebaseAuthException catch (e) {
       switch (e.code) {
-        case "email-already-in-use":
-          return "Email já em uso";
-        case "weak-password":
-          return "Senha fraca";
+        case 'email-already-in-use':
+          return const EmailInUse();
+        case 'weak-password':
+          return const WeakPassword();
+        default:
+          return const UnknownAuthError();
       }
-      return e.code;
     }
-    return null;
   }
 
+  // =========================
+  // SIGN IN (EMAIL) - OK
+  // =========================
   @override
-  Future<bool> signInWithMicrosoft() {
-    // TODO: implement signInWithMicrosoft
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<bool> signInWithSSO() {
-    // TODO: implement signInWithSSO
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<String?> signUpWithEmail({
+  Future<LoginResult> signInWithEmail({
+    required String company,
     required String email,
     required String password,
   }) async {
-    try {
-      UserCredential userCredential = await _firebaseAuth
-          .createUserWithEmailAndPassword(email: email, password: password);
+    // Valida empresa + domínio
+    final accessResult = await validateCompanyAndEmail(
+      companyId: company,
+      email: email,
+    );
 
-      String name = nameFromEmail(email);
-      await userCredential.user!.updateDisplayName(name);
-    } on FirebaseAuthException catch (e) {
-      switch (e.code) {
-        case "email-already-in-use":
-          return "Email já em uso";
-        case "weak-password":
-          return "Senha fraca";
-      }
-      return e.code;
+    switch (accessResult) {
+      case CompanyNotFound():
+        return const CompanyNotFound();
+
+      case CompanyDomainNotAllowed():
+        return const CompanyDomainNotAllowed();
+
+      case CompanyMisconfigured():
+        return const CompanyMisconfigured();
+
+      case CompanyAcessAlowed():
+        break;
     }
 
-    return null;
-  }
-
-  @override
-  Future<String?> signInWithEmail({
-    required String email,
-    required String password,
-  }) async {
+    // Login Firebase
     try {
       await _firebaseAuth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
+      return const LoginSuccess();
     } on FirebaseAuthException catch (e) {
       switch (e.code) {
-        case "invalid-email":
-          return "E-mail ivalido";
-        case "user-not-found":
-          return "E-mail não cadastrado";
-        case "wrong-password":
-          return "Senha incorreta";
+        case 'invalid-email':
+          return const InvalidEmail();
+        case 'user-not-found':
+          return const UserNotFound();
+        case 'wrong-password':
+          return const WrongPassword();
+        case 'invalid-credential':
+          return const InvalidCredential();
+        default:
+          return const UnknownAuthError();
       }
-      return e.code;
     }
-    return null;
   }
 
+  // =========================
+  // SIGN IN WITH PROVIDER
+  // =========================
   @override
-  Future<String?> recoverPassword({required String email}) async {
+  Future<String> signInWithProvider(AuthProvider provider) async {
+    if (provider == AuthProvider.google) {
+      final GoogleSignIn googleSignIn = GoogleSignIn.instance;
+
+      try {
+        await googleSignIn.initialize();
+
+        final GoogleSignInAccount user = await googleSignIn.authenticate();
+
+        final GoogleSignInAuthentication auth = user.authentication;
+
+        final credential = GoogleAuthProvider.credential(idToken: auth.idToken);
+
+        await _firebaseAuth.signInWithCredential(credential);
+        return 'null';
+      } on FirebaseAuthException catch (e) {
+        switch (e.code) {
+          case 'email-already-in-use':
+            return 'Email já em uso';
+          case 'weak-password':
+            return 'Senha fraca';
+          default:
+            return e.code;
+        }
+      }
+    }
+
+    throw UnimplementedError();
+  }
+
+  // =========================
+  // RECOVER PASSWORD
+  // =========================
+  @override
+  Future<LoginResult> recoverPassword({required String email}) async {
     try {
-      _firebaseAuth.sendPasswordResetEmail(email: email);
+      await _firebaseAuth.sendPasswordResetEmail(email: email);
+      return RecoverPasswordSuccess();
     } on FirebaseAuthException catch (e) {
       switch (e.code) {
-        case "auth/invalid-email":
-          return "E-mail ivalido";
-        case "auth/user-not-found":
-          return "E-mail não cadastrado";
+        case 'invalid-email':
+          return const InvalidEmail();
+        case 'user-not-found':
+          return const UserNotFound();
+        default:
+          return const UnknownAuthError();
       }
-      return e.code;
     }
-    return null;
   }
 
+  // =========================
+  // SIGN OUT
+  // =========================
   @override
-  Future<String?> signOut() async {
+  Future<String> signOut() async {
     try {
-      _firebaseAuth.signOut();
+      await _firebaseAuth.signOut();
+      return 'null';
     } on FirebaseAuthException catch (e) {
       return e.code;
     }
-    return null;
+  }
+
+  // =========================
+  // COMPANY VALIDATION
+  // =========================
+  Future<CompanyError> validateCompanyAndEmail({
+    required String companyId,
+    required String email,
+  }) async {
+    try {
+      final doc = await _firestore
+          .collection('companies')
+          .doc(companyId.toLowerCase())
+          .get();
+
+      if (!doc.exists) {
+        return const CompanyNotFound();
+      }
+
+      final data = doc.data();
+      if (data == null || !data.containsKey('allowedDomains')) {
+        return const CompanyMisconfigured();
+      }
+
+      final allowedDomains = List<String>.from(data['allowedDomains']);
+
+      final emailDomain = email.split('@').last.toLowerCase();
+
+      final allowed = allowedDomains.any(
+        (domain) => domain.toLowerCase() == emailDomain,
+      );
+
+      if (!allowed) {
+        return const CompanyDomainNotAllowed();
+      }
+
+      //aqui aqui
+      return const CompanyAcessAlowed();
+    } catch (_) {
+      return const CompanyMisconfigured();
+    }
   }
 }

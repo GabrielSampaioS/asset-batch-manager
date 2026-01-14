@@ -1,5 +1,5 @@
 import 'package:db_projeto/app/factories/auth_factory.dart';
-import 'package:db_projeto/controller/auth/auth_controller.dart';
+import 'package:db_projeto/application/auth/auth_controller.dart';
 
 import 'package:db_projeto/main.dart';
 

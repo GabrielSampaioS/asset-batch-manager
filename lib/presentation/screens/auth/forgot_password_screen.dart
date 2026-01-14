@@ -1,9 +1,11 @@
 import 'package:db_projeto/app/factories/auth_factory.dart';
-import 'package:db_projeto/controller/auth/auth_controller.dart';
-import 'package:db_projeto/domain/auth/login_result.dart';
+import 'package:db_projeto/application/auth/auth_controller.dart';
+import 'package:db_projeto/domain/auth/result_sealed/login_result.dart';
 import 'package:db_projeto/main.dart';
 import 'package:db_projeto/presentation/components/brand_header.dart';
+import 'package:db_projeto/presentation/components/inputs/email_input.dart';
 import 'package:db_projeto/presentation/components/show_snack_bar.dart';
+import 'package:db_projeto/presentation/screens/auth/login_error_mapper.dart';
 import 'package:flutter/material.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
@@ -25,17 +27,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final _emailController = TextEditingController();
   bool _isLoading = false;
 
-  //Regras validar no UX
-  String? _validateEmail(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Informe um e-mail';
-    }
-    if (!value.contains('@')) {
-      return 'E-mail inválido';
-    }
-    return null;
-  }
-
   Future<void> _onRecoverPassword() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -43,9 +34,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       _isLoading = true;
     });
 
-    final result = await authController.recoverPassword(
-      email: _emailController.text,
-    );
+    final result = await authController.recover(email: _emailController.text);
 
     if (!context.mounted) return;
     setState(() {
@@ -54,11 +43,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
     switch (result) {
       case LoginSuccess():
-        showSnackBar(
-          context: context,
-          mensagem: "Email de redefinição encaminhando",
-        );
-      case LoginError(:final message):
+        break;
+
+      case LoginAuthError():
+      case CompanyError():
+      case RecoverPasswordResult():
+        final message = mapLoginResultToMessage(result);
         showSnackBar(context: context, mensagem: message);
     }
   }
@@ -95,7 +85,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       TextFormField(
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
-                        validator: _validateEmail,
+                        validator: validateEmail,
                         decoration: const InputDecoration(
                           labelText: 'Email',
                           hintText: 'Digite seu email',

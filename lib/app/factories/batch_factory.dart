@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:db_projeto/controller/batch_form/batch_form_controller.dart';
+import 'package:db_projeto/application/batch_form/batch_form_controller.dart';
 import 'package:db_projeto/data/batch/firestore_batch_repository.dart';
 import 'package:db_projeto/data/qr_scanner/datawedge_scanner_input.dart';
 import 'package:db_projeto/data/qr_scanner/mobile_scanner_qr_repository.dart';
