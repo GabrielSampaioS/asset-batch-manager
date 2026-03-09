@@ -107,7 +107,7 @@ class _RegisterEmailScreenState extends State<RegisterEmailScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-
+                //email
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
@@ -121,7 +121,6 @@ class _RegisterEmailScreenState extends State<RegisterEmailScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-
                 // Senha
                 TextFormField(
                   controller: _passwordController,
@@ -147,7 +146,7 @@ class _RegisterEmailScreenState extends State<RegisterEmailScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-
+                // Sonha confirme
                 TextFormField(
                   controller: _confirmPasswordController,
                   obscureText: _obscureConfirmPassword,
@@ -177,7 +176,7 @@ class _RegisterEmailScreenState extends State<RegisterEmailScreen> {
                 ),
                 const SizedBox(height: 32),
 
-                // Botão
+                // Botão login
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14),
