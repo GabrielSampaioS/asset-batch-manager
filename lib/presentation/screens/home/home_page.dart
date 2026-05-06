@@ -45,10 +45,10 @@ class _HomePageState extends State<HomePage> {
             'assets/icons/logotipo_B.svg',
             height: 38,
 
-            colorFilter: ColorFilter.mode(
+            /*colorFilter: ColorFilter.mode(
               theme.colorScheme.onPrimary,
               BlendMode.srcIn,
-            ),
+            ),*/
           ),
         ),
 

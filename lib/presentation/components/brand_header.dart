@@ -8,13 +8,14 @@ class Brandheader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        const SizedBox(height: 48),
         // Logo
-        SvgPicture.asset('assets/icons/logotipo_BS.svg', width: 80, height: 80),
-        const SizedBox(height: 16),
+        SvgPicture.asset('assets/icons/logotipo.svg', width: 80, height: 80),
 
         // Título
+        /*
         Text(
-          'Soluções em sistemas',
+          'Soluções em TESTE',
           style: TextStyle(
             color: const Color(0XFF032B3A),
             fontSize: 24,
@@ -22,6 +23,7 @@ class Brandheader extends StatelessWidget {
           ),
           textAlign: TextAlign.center,
         ),
+        */
         const SizedBox(height: 48),
       ],
     );
